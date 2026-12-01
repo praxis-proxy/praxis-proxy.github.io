@@ -1,0 +1,51 @@
+name: Upstream docs drift
+
+# The weekly docs update fails when a release drops a page the curated sidebar
+# places. Upstream reaches a release through its tracked branch first, so check
+# each branch head daily and open an issue while there is still time to map the
+# page in data/docs_moves.json or data/docs_sidebar.json.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sidebar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      ISSUE_TITLE: "Docs sidebar does not resolve at upstream branch heads"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Check sidebar entries against tracked upstream refs
+        run: |
+          set -o pipefail
+          python3 tools/docs.py check-sidebar-upstream 2>&1 | tee "$RUNNER_TEMP/drift.txt"
+
+      - name: Open or update the drift issue
+        if: failure()
+        run: |
+          {
+            echo "The curated sidebar places pages that the tracked upstream branches no longer publish. The next release of these projects will fail the weekly docs update until the entries are fixed:"
+            echo
+            echo '```'
+            grep -v '^From \|FETCH_HEAD' "$RUNNER_TEMP/drift.txt" || true
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          tools/workflow-issue.sh open "$ISSUE_TITLE" "$RUNNER_TEMP/body.md"
+
+      - name: Close the drift issue
+        if: success()
+        run: tools/workflow-issue.sh close "$ISSUE_TITLE"

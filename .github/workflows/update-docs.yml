@@ -10,6 +10,8 @@ permissions:
   pull-requests: write
   # starts the check workflow on the docs pull request branch (see below)
   actions: write
+  # reports a failed scheduled run, which has no pull request to fail
+  issues: write
 
 jobs:
   update:
@@ -104,3 +106,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+
+      # A failed run opens no pull request, so nothing else shows that the
+      # docs stopped updating. Keep one issue open until a run passes.
+      - name: Report the failed docs update
+        if: failure()
+        run: |
+          cat > "$RUNNER_TEMP/failure.md" <<'EOF'
+          The weekly docs update failed, so no pull request was opened and the documentation defaults stay on their previous releases. See the failed step in the run log.
+
+          A sidebar error means a release dropped a page that `data/docs_sidebar.json` still places: map it in `data/docs_moves.json` or replace the entry, then rerun this workflow.
+          EOF
+          tools/workflow-issue.sh open "$ISSUE_TITLE" "$RUNNER_TEMP/failure.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ISSUE_TITLE: "Weekly docs update failed"
+
+      - name: Close the docs update failure issue
+        if: success()
+        run: tools/workflow-issue.sh close "$ISSUE_TITLE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ISSUE_TITLE: "Weekly docs update failed"
