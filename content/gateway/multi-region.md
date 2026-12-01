@@ -28,6 +28,8 @@ Gateway: validates the overlay, then intelligent routing serves requests from it
 
 You provision the clusters, the inference backends and their capacity, the network paths between clusters, the gateways and their credential Secrets, and any global entry point such as DNS-based load balancing. The control plane observes declared providers; it does not create a cluster network or copy Secrets between clusters.
 
+To try multi-cluster routing on Kind, choose a scenario from the {{< docs-link product="grid" version="dev" source="docs/architecture/ci-kind-e2e.md" label="evaluation and E2E guide" >}}. Use the Grid revision shown in the guide when running its examples.
+
 ## Set it up
 
 1. {{< docs-link product="grid" source="docs/installation/existing-clusters.md" label="Install the control plane on existing clusters" >}}, or {{< docs-link product="grid" source="docs/installation/aws.md" label="on AWS" >}}.
