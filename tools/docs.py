@@ -29,6 +29,7 @@ STATIC_OUT = CACHE / "docs-static"
 CATALOG = ROOT / "data" / "docs_versions.json"
 NAVIGATION = ROOT / "data" / "docs_navigation.json"
 MOVES = ROOT / "data" / "docs_moves.json"
+SIDEBAR = ROOT / "data" / "docs_sidebar.json"
 EXAMPLE_METADATA = ROOT / "data" / "example_metadata.json"
 ENHANCEMENTS_CATALOG = ROOT / "data" / "enhancements.json"
 ENHANCEMENTS_BUILD = DATA_OUT / "enhancements_build.json"
@@ -2685,6 +2686,61 @@ def update_dev_versions() -> None:
         print("Development pointers already match the tracked refs.")
 
 
+def sidebar_doc_entries() -> dict[str, set[str]]:
+    """Curated sidebar `<product>:<source_path>` entries, by product."""
+    data = json.loads(SIDEBAR.read_text(encoding="utf-8"))
+    products = catalog()["products"]
+    entries: dict[str, set[str]] = {}
+    for tree in data["trees"].values():
+        for section in tree["sections"]:
+            for item in section["items"]:
+                members = item.get("items", []) if isinstance(item, dict) else [item]
+                for member in members:
+                    target = member.removeprefix("?").split("|", 1)[0]
+                    product, _, path = target.partition(":")
+                    if product in products:
+                        entries.setdefault(product, set()).add(path)
+    return entries
+
+
+def check_sidebar_upstream() -> None:
+    """Fail when a sidebar entry no longer resolves at its project's tracked ref.
+
+    The weekly update can only promote a release whose pages the sidebar still
+    finds, directly or through data/docs_moves.json. Upstream reaches a release
+    through its tracked branch first, so checking that branch head warns before
+    a removed or merged page blocks the promotion.
+    """
+    products = catalog()["products"]
+    moves = json.loads(MOVES.read_text(encoding="utf-8")) if MOVES.exists() else {}
+    problems: list[str] = []
+    for product, paths in sorted(sidebar_doc_entries().items()):
+        config = products[product]
+        ref = (config.get("development") or {}).get("ref")
+        if not ref:
+            continue
+        repo = SOURCES / product
+        if not (repo / ".git").exists():
+            raise RuntimeError(f"{product} source is not initialized; run `make init` first")
+        run(["git", "-C", str(repo), "fetch", "--no-tags", "--depth=1", "origin", f"refs/heads/{ref}"])
+        sha = git(repo, "rev-parse", "FETCH_HEAD")
+        published = {
+            path for path in git(repo, "ls-tree", "-r", "--name-only", sha, "--", config["content_root"]).splitlines()
+            if map_product_doc(config, path)
+        }
+        for path in sorted(paths):
+            if path in published or moves.get(product, {}).get(path) in published:
+                continue
+            problems.append(f"{product} {ref} ({sha[:12]}): sidebar entry {path} is not published")
+    if problems:
+        raise RuntimeError(
+            "sidebar entries do not resolve upstream; the next release will block the weekly docs update.\n"
+            "Map moved pages in data/docs_moves.json, or replace merged and removed pages in data/docs_sidebar.json"
+            " (prefix a replacement with '?' until it ships):\n" + "\n".join(problems)
+        )
+    print("Sidebar entries resolve at every tracked upstream ref.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -2693,6 +2749,7 @@ def main() -> None:
     commands.add_parser("check-release-versions")
     commands.add_parser("update-doc-versions")
     commands.add_parser("update-dev-versions")
+    commands.add_parser("check-sidebar-upstream")
     commands.add_parser("update-enhancements")
     prepare_parser = commands.add_parser("prepare")
     prepare_parser.add_argument("--mode", choices=("build", "serve"), required=True)
@@ -2713,6 +2770,8 @@ def main() -> None:
             update_doc_versions()
         elif args.command == "update-dev-versions":
             update_dev_versions()
+        elif args.command == "check-sidebar-upstream":
+            check_sidebar_upstream()
         elif args.command == "update-enhancements":
             update_enhancements()
         elif args.command == "prepare":
