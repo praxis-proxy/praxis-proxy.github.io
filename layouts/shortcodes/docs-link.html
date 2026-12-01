@@ -2,11 +2,11 @@
 {{- $sourcePath := .Get "source" -}}
 {{- $label := .Get "label" -}}
 {{- $product := index hugo.Data.docs_build_versions.products $productID -}}
-{{- $version := $product.default -}}
-{{- $default := index (where $product.versions "slug" $version) 0 -}}
-{{- $page := partial "mx/doc-page.html" (dict "product" $productID "source" $sourcePath) -}}
+{{- $version := .Get "version" | default $product.default -}}
+{{- $release := index (where $product.versions "slug" $version) 0 -}}
+{{- $page := partial "mx/doc-page.html" (dict "product" $productID "source" $sourcePath "version" $version) -}}
 {{- with $page -}}
-<a href="{{ .RelPermalink }}">{{ with $label }}{{ . }}{{ else }}{{ .Title }}{{ end }} ({{ $product.name }} {{ $default.label }})</a>
+<a href="{{ .RelPermalink }}">{{ with $label }}{{ . }}{{ else }}{{ .Title }}{{ end }} ({{ $product.name }} {{ $release.label }})</a>
 {{- else -}}
-{{- errorf "docs-link: missing %s page for %s default release %s" $sourcePath $productID $version -}}
+{{- errorf "docs-link: missing %s page for %s version %s" $sourcePath $productID $version -}}
 {{- end -}}

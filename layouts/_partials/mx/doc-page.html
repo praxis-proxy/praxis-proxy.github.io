@@ -1,8 +1,9 @@
-{{- /* Returns the imported page for a source path on its project's default
-  release, or false. A path listed in data/docs_moves.json also resolves by its
-  new location, so a release that moves the page needs no template edit. */ -}}
+{{- /* Returns the imported page for a source path in the requested version
+  (the project's default release when omitted), or false. Paths listed in
+  data/docs_moves.json also resolve by their new location. */ -}}
 {{- $product := index hugo.Data.docs_build_versions.products .product -}}
-{{- $release := where (where site.Pages "Params.product" .product) "Params.version" $product.default -}}
+{{- $version := .version | default $product.default -}}
+{{- $release := where (where site.Pages "Params.product" .product) "Params.version" $version -}}
 {{- $page := false -}}
 {{- with index (where $release "Params.source_path" .source) 0 }}{{ $page = . }}{{ end -}}
 {{- if not $page -}}
