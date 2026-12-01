@@ -64,7 +64,7 @@
       "name": "Praxis AI",
       "description": "An AI gateway built on the Praxis proxy runtime.",
       "content_root": "docs",
-      "default": "v0.12.1",
+      "default": "v0.13.0",
       "development": {
         "ref": "main",
         "sha": "bcdcfdbcf9635ea1192b62088355fc98090da15e"
@@ -86,11 +86,18 @@
       ],
       "releases": [
         {
+          "version": "v0.13.0",
+          "label": "v0.13.0 (alpha)",
+          "tag": "v0.13.0",
+          "sha": "4581abd027f36e9223792f75ea4ec0e5fc1e14ad",
+          "default": true
+        },
+        {
           "version": "v0.12.1",
           "label": "v0.12.1 (alpha)",
           "tag": "v0.12.1",
           "sha": "f4fad2d7a4cfaebf00edba039ce0b6feb5b3bf7f",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.11.0",
