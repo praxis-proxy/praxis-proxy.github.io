@@ -1155,6 +1155,14 @@
           "related": [],
           "navigation_section": "tools"
         },
+        "docs/filters/agents/openai_mcp_connector.md": {
+          "source_path": "docs/filters/agents/openai_mcp_connector.md",
+          "reader_need": "Reference",
+          "topic": "Tools and state",
+          "order": 90,
+          "related": [],
+          "navigation_section": "tools"
+        },
         "docs/filters/openai_operation.md": {
           "source_path": "docs/filters/openai_operation.md",
           "reader_need": "Reference",

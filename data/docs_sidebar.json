@@ -120,6 +120,7 @@
      "items": [
       "ai:docs/recipes/managed-responses.md|Managed Responses and tools",
       "ai:docs/filters/mcp.md|MCP",
+      "ai:docs/filters/agents/openai_mcp_connector.md|OpenAI MCP connector",
       "ai:docs/filters/a2a.md|A2A",
       "ai:docs/filters/openai_agentic_loop.md|Agentic loop",
       "ai:docs/filters/openai_conversations.md|Conversations",
@@ -326,8 +327,7 @@
         "ai:docs/filters/openai_client_tool_compat.md",
         "ai:docs/filters/openai_doc_extract.md",
         "ai:docs/filters/openai_file_resolve.md",
-        "ai:docs/filters/openai_mcp_dispatch.md",
-        "ai:docs/filters/openai_mcp_tool_resolve.md",
+        "ai:docs/filters/agents/openai_mcp_connector.md",
         "ai:docs/filters/openai_responses_compact.md",
         "ai:docs/filters/openai_responses_model_rewrite.md",
         "ai:docs/filters/openai_responses_rehydrate.md",
