@@ -23,7 +23,7 @@
       <p class="mx-post__meta"><span class="mx-chip">Latest</span><time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "January 2, 2006" }}</time><span aria-hidden="true">·</span><span>{{ $first.ReadingTime }} min read</span></p>
       <h2><a href="{{ $first.RelPermalink }}">{{ $first.Title }}</a></h2>
       {{ with $first.Description | default $first.Summary }}<p class="mx-post__excerpt">{{ . | plainify | truncate 240 }}</p>{{ end }}
-      <p class="mx-post__author"><img src="{{ "favicon.svg" | relURL }}" width="28" height="28" alt=""><span>{{ $first.Params.author | default "Praxis contributors" }}</span></p>
+      <p class="mx-post__author"><img src="{{ "favicon.svg" | relURL }}" width="28" height="28" alt=""><span>{{ $author := $first.Params.author | default "Praxis contributors" }}{{ with $first.Params.author_url }}<a href="{{ . }}" rel="author">{{ $author }}</a>{{ else }}{{ $author }}{{ end }}</span></p>
       <a class="mx-pillar__link mx-blog__read" href="{{ $first.RelPermalink }}" aria-hidden="true" tabindex="-1">Read the post <span>→</span></a>
     </div>
   </article>

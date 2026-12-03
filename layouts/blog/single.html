@@ -9,7 +9,7 @@
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p class="mx-post-page__lede">{{ . }}</p>{{ end }}
       <div class="mx-post-page__byline">
-        <p class="mx-post__author"><img src="{{ "favicon.svg" | relURL }}" width="32" height="32" alt=""><span>{{ .Params.author | default "Praxis contributors" }}</span></p>
+        <p class="mx-post__author"><img src="{{ "favicon.svg" | relURL }}" width="32" height="32" alt=""><span>{{ $author := .Params.author | default "Praxis contributors" }}{{ with .Params.author_url }}<a href="{{ . }}" rel="author">{{ $author }}</a>{{ else }}{{ $author }}{{ end }}</span></p>
         <button class="mx-action" type="button" data-mx-copy-link aria-label="Copy link to this post"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-mx-copy-label>Copy link</span></button>
       </div>
       {{ partial "mx/cover.html" . }}

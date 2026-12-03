@@ -5,6 +5,7 @@ date = "2026-12-03T00:00:00Z"
 type = "blog"
 body_class = "praxis-blog"
 author = "Nathan Weinberg"
+author_url = "https://github.com/nathan-weinberg"
 +++
 
 This blog will cover how to easily stand up a Praxis AI server alongside a [vLLM](https://vllm.ai/) instance using containers orchestrated by [Podman](https://podman.io/). It includes how to set up your networking and credential management so that only Praxis is reachable, and only with a password. Note that this blog is not intended as instruction for full production or enterprise use cases - please see the [Praxis documentation]({{< relref "/docs/_index.md" >}}) for more details around that.
