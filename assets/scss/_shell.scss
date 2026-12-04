@@ -2048,7 +2048,7 @@ a.mx-status:hover { border-color: var(--st); }
 .mx-post-feature__body { padding: 0.5rem 1rem 0.5rem 0; }
 .mx-post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; color: var(--mx-muted); font-size: 0.85rem; .mx-chip { font-size: 0.75rem; } }
 .mx-post__excerpt { margin: 0 0 1.1rem; color: var(--mx-muted); font-size: 1rem; line-height: 1.6; }
-.mx-post__author { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; color: var(--mx-body); font-size: 0.9rem; font-weight: 500; img { padding: 0.25rem; border: 1px solid var(--mx-border); border-radius: 50%; background: var(--mx-surface); } }
+.mx-post__author { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; color: var(--mx-body); font-size: 0.9rem; font-weight: 500; img { padding: 0.25rem; border: 1px solid var(--mx-border); border-radius: 50%; background: var(--mx-surface); } a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } } }
 .mx-blog__read { display: block; width: fit-content; margin-top: 1.25rem; color: var(--mx-accent-text); }
 .mx-blog__more { margin-top: 3rem; }
 .mx-blog__more-title { margin: 0 0 1rem; color: var(--mx-text); font-size: 1.25rem; font-weight: 600; }
