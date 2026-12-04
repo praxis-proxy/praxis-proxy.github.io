@@ -64,7 +64,7 @@ podman run -d --name vllm \
   --device nvidia.com/gpu=all \
   --ipc=host \
   -p 127.0.0.1:8000:8000 \
-  -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
+  -v "$HOME/.cache/huggingface:/root/.cache/huggingface:z" \
   -e VLLM_API_KEY \
   docker.io/vllm/vllm-openai:v0.34.0 \
   --model Qwen/Qwen3-8B \
@@ -78,7 +78,7 @@ podman run -d --name vllm \
   --enforce-eager
 ```
 
-Publishing on `127.0.0.1` keeps vLLM reachable only from this host, so clients have to go through Praxis. With Docker, replace `--device nvidia.com/gpu=all` with `--gpus all`.
+Publishing on `127.0.0.1` keeps vLLM reachable only from this host, so clients have to go through Praxis. The `:z` on the cache mount relabels it so the container can write to your Hugging Face cache on SELinux-enforcing hosts such as Fedora - the shared relabel keeps the mount usable by more than one container. With Docker, replace `--device nvidia.com/gpu=all` with `--gpus all`; Docker ignores `:z`, so that part of the command is fine as-is.
 
 vLLM should start up without issue - you can investigate logs via `podman logs -f vllm` - after some time you should see something similar to the below.
 
