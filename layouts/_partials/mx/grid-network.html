@@ -1,0 +1,732 @@
+{{- $catalog := index hugo.Data.docs_build_versions.products "grid" -}}
+{{- $releaseInstall := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/installation/existing-clusters.md") -}}
+{{- $developmentInstall := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/installation/existing-clusters.md" "version" "dev") -}}
+{{- $releaseScope := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/technical-preview-scope.md") -}}
+{{- $releaseRouting := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/routing.md") -}}
+{{- $releaseSiteSelection := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/site-selection.md") -}}
+{{- $releaseOverview := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/architecture/overview.md") -}}
+{{- $releaseAuth := partial "mx/doc-page.html" (dict "product" "grid" "source" "docs/architecture/auth.md") -}}
+
+<div class="gn-overview">
+  <section class="mx-pillars gn-scenarios" aria-labelledby="gn-scenarios-title" data-mx-pillars data-mx-pillars-manual data-grid-walkthrough>
+    <div class="mx-pillars__aurora" aria-hidden="true"></div>
+    <div class="mx-pillars__inner">
+      <header class="mx-pillars__header">
+        <p class="mx-eyebrow">Grid · routing scenarios</p>
+        <h2 id="gn-scenarios-title">State prepares the route.<br><span>Gateways carry the traffic.</span></h2>
+        <p>Add inference capacity in one cluster and watch gateways in other clusters learn where they can send requests.</p>
+      </header>
+
+      <div class="mx-pillars__ui">
+        <div class="mx-pillars__rail">
+          <p class="gn-scenario-hint" id="gn-scenario-hint">Select a topic to change the diagram.</p>
+          <div class="mx-pillars__tabs" role="tablist" aria-label="Grid scenarios" aria-describedby="gn-scenario-hint" aria-orientation="horizontal">
+            <button class="mx-pillars__tab" type="button" role="tab" id="gn-tab-site" aria-controls="gn-panel-site" aria-selected="true" style="--c: var(--mx-c-gridsite)">
+              <span class="mx-pillars__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M6 19V8l6-3 6 3v11M9 11h2m2 0h2m-6 4h2m2 0h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <strong>Grid routing</strong><span>Gateways use their accepted state</span>
+              <i class="mx-pillars__bar" aria-hidden="true"></i>
+            </button>
+            <button class="mx-pillars__tab" type="button" role="tab" id="gn-tab-region" aria-controls="gn-panel-region" aria-selected="false" style="--c: var(--mx-c-region)">
+              <span class="mx-pillars__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 12h16.4M12 3.5c2.2 2.4 3.2 5.2 3.2 8.5s-1 6.1-3.2 8.5C9.8 18.1 8.8 15.3 8.8 12s1-6.1 3.2-8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <strong>Geographic routing</strong><span>Preference and permitted fallback</span>
+              <i class="mx-pillars__bar" aria-hidden="true"></i>
+            </button>
+            <button class="mx-pillars__tab" type="button" role="tab" id="gn-tab-burst" aria-controls="gn-panel-burst" aria-selected="false" style="--c: var(--mx-c-burst)">
+              <span class="mx-pillars__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.3 2.8 5.6 13h5.6l-.5 8.2L18.4 11h-5.6l.5-8.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+              <strong>Priority bursting</strong><span>Route by demand, capacity, and cost</span>
+              <i class="mx-pillars__bar" aria-hidden="true"></i>
+            </button>
+            <button class="mx-pillars__tab" type="button" role="tab" id="gn-tab-security" aria-controls="gn-panel-security" aria-selected="false" style="--c: var(--mx-c-security)">
+              <span class="mx-pillars__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 8 7 9.5 4.1-1.5 7-5.2 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="9" y="10.5" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10.3 10.5V9.3a1.7 1.7 0 0 1 3.4 0v1.2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <strong>Security boundaries</strong><span>Trust, access, transport, secrets</span>
+              <i class="mx-pillars__bar" aria-hidden="true"></i>
+            </button>
+            <button class="mx-pillars__tab" type="button" role="tab" id="gn-tab-quota" aria-controls="gn-panel-quota" aria-selected="false" style="--c: var(--mx-c-quota)">
+              <span class="mx-pillars__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 19c.4-3 2.2-4.7 5.2-4.7s4.8 1.7 5.2 4.7M10.8 19c.4-3 2.2-4.7 5.2-4.7s4.8 1.7 5.2 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <strong>Distributed Tokenomics <em class="gn-tab-badge">Experimental</em></strong><span>Illustrative costs across locations</span>
+              <i class="mx-pillars__bar" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mx-pillars__panels">
+          <div class="mx-pillar gn-scenario" role="tabpanel" id="gn-panel-site" aria-labelledby="gn-tab-site" tabindex="0" style="--c: var(--mx-c-gridsite)">
+            <header class="gn-scenario__heading">
+              <h3>How gateways choose an inference cluster</h3>
+            </header>
+
+            <figure class="mx-stage gn-stage gn-stage--topology">
+              <div class="gn-stage__bar"><span>OPERATOR-CONFIGURED HUB · TWO SPOKES</span><span>Illustrative routing state</span></div>
+              <div class="gn-diagram-scroll" tabindex="0" role="region" aria-label="Hub-and-spoke routing diagram with one client, a hub, and Atlas and Nova spoke sites. Use left and right arrows, Home, End, or horizontal scrolling to inspect the full route." aria-keyshortcuts="ArrowLeft ArrowRight Home End">
+                <svg class="gn-main-map" viewBox="0 0 720 680" role="img" aria-labelledby="gn-map-title gn-map-desc" data-main-map>
+                  <title id="gn-map-title">One client enters through the Hub Gateway and routes through an eligible spoke Gateway to inference</title>
+                  <desc id="gn-map-desc">One client always enters through the Hub Gateway. The hub has two spoke sites, Atlas and Nova, each with a Gateway and an inference endpoint. One active request continues from the Hub Gateway through only the selected spoke Gateway to inference over a configured authenticated hop. Atlas provider state exchange and local routing configuration publication use separate control-plane paths. Rising queue depth or KV cache pressure can shift new requests while Atlas remains eligible; after an accepted withdrawal, new requests use Nova. Existing streams can stay on their original connections.</desc>
+                  <defs>
+                    <marker id="gn-arrow-control" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--p-sky)"/></marker>
+                    <marker id="gn-arrow-config" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--p-green-t)"/></marker>
+                    <marker id="gn-arrow-request" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--p-violet-t)"/></marker>
+                    <marker id="gn-arrow-response" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--p-green-t)"/></marker>
+                    <marker id="gn-arrow-reject" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--p-red-t)"/></marker>
+                  </defs>
+                  <g class="gn-clusters">
+                    <rect class="gn-cluster" x="15" y="40" width="215" height="610" rx="22"/>
+                    <rect class="gn-cluster" x="252" y="40" width="215" height="610" rx="22"/>
+                    <rect class="gn-cluster" x="489" y="40" width="215" height="610" rx="22"/>
+                    <text class="gn-cluster-label" x="32" y="73">HUB</text>
+                    <text class="gn-cluster-label" x="269" y="73">ATLAS SPOKE</text>
+                    <text class="gn-cluster-label" x="506" y="73">NOVA SPOKE</text>
+                  </g>
+                  <g class="gn-main-flows" aria-hidden="true">
+                    <path class="gn-flow gn-flow--control" data-main-flow="control-atlas" d="M146 142 H334" marker-start="url(#gn-arrow-control)" marker-end="url(#gn-arrow-control)"/>
+                    <path class="gn-flow gn-flow--config" data-main-flow="publish-config" d="M142 161 C185 175 210 226 176 264" marker-end="url(#gn-arrow-config)"/>
+                    <path class="gn-flow gn-flow--request" data-main-flow="entry-hub" d="M77 290 H124" marker-end="url(#gn-arrow-request)"/>
+                    <path class="gn-flow gn-flow--request" data-main-flow="route-atlas-hop" d="M176 282 H334" marker-end="url(#gn-arrow-request)"/>
+                    <path class="gn-flow gn-flow--request" data-main-flow="route-atlas-inference" d="M384 307 H420 V438 H360 V452" marker-end="url(#gn-arrow-request)"/>
+                    <path class="gn-flow gn-flow--response" data-main-flow="return-atlas-inference" d="M372 452 V446 H429 V316 H380" marker-end="url(#gn-arrow-response)"/>
+                    <path class="gn-flow gn-flow--response" data-main-flow="return-atlas-hop" d="M334 300 H176" marker-end="url(#gn-arrow-response)"/>
+                    <path class="gn-flow gn-flow--response" data-main-flow="return-hub" d="M124 300 H77" marker-end="url(#gn-arrow-response)"/>
+                    <path class="gn-flow gn-flow--request" data-main-flow="route-nova-hop" d="M176 286 C286 214 466 214 574 286" marker-end="url(#gn-arrow-request)"/>
+                    <path class="gn-flow gn-flow--request" data-main-flow="route-nova-inference" d="M624 307 H660 V438 H600 V452" marker-end="url(#gn-arrow-request)"/>
+                    <path class="gn-flow gn-flow--response" data-main-flow="return-nova-inference" d="M612 452 V446 H669 V316 H620" marker-end="url(#gn-arrow-response)"/>
+                    <path class="gn-flow gn-flow--response" data-main-flow="return-nova-hop" d="M574 300 C466 368 286 368 176 300" marker-end="url(#gn-arrow-response)"/>
+                    <path class="gn-flow gn-flow--reject" data-main-flow="reject-hub" d="M176 290 H194" marker-end="url(#gn-arrow-reject)"/>
+                    <text class="gn-flow-label gn-flow-label--secure" x="255" y="237" text-anchor="middle" data-main-flow-label="secure-atlas">AUTHENTICATED HOP</text>
+                    <text class="gn-flow-label gn-flow-label--secure" x="500" y="195" text-anchor="middle" data-main-flow-label="secure-nova">AUTHENTICATED HOP</text>
+                    <text class="gn-flow-label" x="255" y="257" text-anchor="middle" data-main-request-label="request-atlas">NEW REQUEST → ATLAS</text>
+                    <text class="gn-flow-label" x="465" y="252" text-anchor="middle" data-main-request-label="request-nova" data-default-visible="true">NEW REQUEST → NOVA</text>
+                    <text class="gn-flow-label gn-flow-label--state" x="240" y="110" text-anchor="middle" data-main-flow-label="control">ATLAS PROVIDER STATE</text>
+                    <text class="gn-flow-label gn-flow-label--config" x="80" y="240" text-anchor="middle" data-main-flow-label="config">LOCAL CONFIG</text>
+                    <text class="gn-flow-label gn-flow-label--response" x="255" y="323" text-anchor="middle" data-main-flow-label="response-atlas">← STREAMED RESPONSE</text>
+                    <text class="gn-flow-label gn-flow-label--response" x="415" y="386" text-anchor="middle" data-main-flow-label="response-nova">← STREAMED RESPONSE</text>
+                    <text class="gn-flow-label gn-flow-label--entry is-visible" x="101" y="254" text-anchor="middle">CLIENT → HUB</text>
+                  </g>
+                  <g class="gn-operators">
+                    <g class="gn-operator" transform="translate(120 142)">
+                      <circle r="25"/><path d="M-11 0h22M0-11v22M-8-8l16 16M8-8-8 8"/>
+                      <text x="0" y="48">Grid Operator</text><text class="gn-small-label" x="0" y="65">Hub</text>
+                    </g>
+                    <g class="gn-operator" transform="translate(360 142)">
+                      <circle r="25"/><path d="M-11 0h22M0-11v22M-8-8l16 16M8-8-8 8"/>
+                      <text x="0" y="48">Grid Operator</text><text class="gn-small-label" x="0" y="65">Atlas</text>
+                    </g>
+                    <g class="gn-operator" transform="translate(598 142)">
+                      <circle r="25"/><path d="M-11 0h22M0-11v22M-8-8l16 16M8-8-8 8"/>
+                      <text x="0" y="48">Grid Operator</text><text class="gn-small-label" x="0" y="65">Nova</text>
+                    </g>
+                  </g>
+                  <g class="gn-clients gn-main-client" data-main-client>
+                    <circle cx="55" cy="290" r="22"/><circle class="gn-person" cx="55" cy="284" r="5"/><path class="gn-person" d="M45 300c2-10 18-10 20 0"/>
+                    <text x="55" y="325">Client</text>
+                  </g>
+                  <g class="gn-gateways">
+                    <g class="gn-gateway" data-hub-gateway transform="translate(150 290)">
+                      <rect x="-26" y="-26" width="52" height="52" rx="15"/><path d="M-14-10h28v7h-28zM-14 3h28v7h-28z"/><circle cx="-8" cy="-6.5" r="1.5"/><circle cx="-8" cy="6.5" r="1.5"/>
+                      <text x="0" y="42">Gateway</text><text class="gn-small-label" x="0" y="58">Hub · entry</text><text class="gn-gateway-state" data-hub-state x="0" y="74">routing state v1 · accepted</text>
+                    </g>
+                    <g class="gn-gateway" data-spoke-gateway="atlas" transform="translate(360 290)">
+                      <rect x="-26" y="-26" width="52" height="52" rx="15"/><path d="M-14-10h28v7h-28zM-14 3h28v7h-28z"/><circle cx="-8" cy="-6.5" r="1.5"/><circle cx="-8" cy="6.5" r="1.5"/>
+                      <text x="0" y="42">Gateway</text><text class="gn-small-label" x="0" y="58">Atlas</text>
+                    </g>
+                    <g class="gn-gateway" data-spoke-gateway="nova" transform="translate(600 290)">
+                      <rect x="-26" y="-26" width="52" height="52" rx="15"/><path d="M-14-10h28v7h-28zM-14 3h28v7h-28z"/><circle cx="-8" cy="-6.5" r="1.5"/><circle cx="-8" cy="6.5" r="1.5"/>
+                      <text x="0" y="42">Gateway</text><text class="gn-small-label" x="0" y="58">Nova</text>
+                    </g>
+                  </g>
+                  <g class="gn-main-reject" data-main-reject="hub" aria-hidden="true">
+                    <circle cx="194" cy="290" r="13"/><path d="m189 285 10 10m0-10-10 10"/><text x="194" y="320">Rejected</text>
+                  </g>
+                  <g class="gn-endpoints">
+                    <g class="gn-endpoint" data-endpoint="atlas" transform="translate(360 470)">
+                      <path d="M-23-17h46v34h-46zM-17-9h34M-17 0h34M-17 9h24"/>
+                      <text class="gn-endpoint-title" x="0" y="39">Inference cluster</text>
+                      <text class="gn-small-label" x="0" y="54">(llm-d, Dynamo, etc.)</text>
+                      <text class="gn-small-label" x="0" y="69">Atlas · inference endpoint</text>
+                      <text class="gn-endpoint-state" data-endpoint-status="atlas" x="0" y="84">Not shared with hub</text>
+                      <text class="gn-signal-label" data-main-signal="atlas-queue" data-signal-level="normal" x="0" y="101">Queue depth · steady</text>
+                      <text class="gn-signal-label" data-main-signal="atlas-kv" data-signal-level="normal" x="0" y="116">KV cache pressure · low</text>
+                    </g>
+                    <g class="gn-endpoint" data-endpoint="nova" transform="translate(600 470)">
+                      <path d="M-23-17h46v34h-46zM-17-9h34M-17 0h34M-17 9h24"/>
+                      <text class="gn-endpoint-title" x="0" y="39">Inference cluster</text>
+                      <text class="gn-small-label" x="0" y="54">(llm-d, Dynamo, etc.)</text>
+                      <text class="gn-small-label" x="0" y="69">Nova · inference endpoint</text>
+                      <text class="gn-endpoint-state" data-endpoint-status="nova" x="0" y="84">Eligible</text>
+                      <text class="gn-signal-label" data-main-signal="nova-queue" data-signal-level="normal" x="0" y="101">Queue depth · steady</text>
+                      <text class="gn-signal-label" data-main-signal="nova-kv" data-signal-level="normal" x="0" y="116">KV cache pressure · low</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="gn-main-compact" data-main-compact data-selected-spoke="nova" role="group" aria-label="Compact hub-and-spoke routing topology">
+                <div class="gn-main-compact__client" data-compact-client>
+                  <span>Client</span><span class="gn-main-compact__arrow" aria-hidden="true">↓ new request</span>
+                </div>
+                <section class="gn-main-compact__hub" aria-label="Hub site and entry Gateway">
+                  <small>HUB</small>
+                  <strong>Gateway</strong>
+                  <span data-compact-hub-state>routing state v1 · accepted</span>
+                </section>
+                <div class="gn-main-compact__control" role="group" aria-label="Separate control-plane paths">
+                  <span data-compact-control-state hidden>Atlas Operator ↔ Hub Operator · provider state exchange</span>
+                  <span data-compact-control-config hidden>Hub Operator → Gateway · routing configuration published</span>
+                </div>
+                <div class="gn-main-compact__spokes">
+                  <article class="gn-main-compact__spoke" data-compact-spoke="atlas">
+                    <h4>Atlas · spoke site</h4>
+                    <div class="gn-main-compact__route" data-compact-route="atlas" hidden>
+                      <strong>Hub Gateway →</strong><small>Authenticated hop · when configured</small>
+                    </div>
+                    <strong class="gn-main-compact__gateway">Gateway</strong>
+                    <small class="gn-main-compact__inference" data-compact-inference="atlas" hidden>↓ inference request</small>
+                    <div class="gn-main-compact__endpoint">
+                      <strong>Inference cluster</strong><small>(llm-d, Dynamo, etc.)</small><span>Atlas · inference endpoint</span>
+                    </div>
+                    <small class="gn-main-compact__response" data-compact-response="atlas" hidden>← response to Hub</small>
+                    <p class="gn-main-compact__status" data-compact-status="atlas">Not shared with hub</p>
+                    <p class="gn-main-compact__signal" data-compact-signal="atlas-queue" data-signal-level="normal">Queue depth · steady</p>
+                    <p class="gn-main-compact__signal" data-compact-signal="atlas-kv" data-signal-level="normal">KV cache pressure · low</p>
+                  </article>
+                  <article class="gn-main-compact__spoke" data-compact-spoke="nova">
+                    <h4>Nova · spoke site</h4>
+                    <div class="gn-main-compact__route is-visible" data-compact-route="nova">
+                      <strong>Hub Gateway →</strong><small>Authenticated hop · when configured</small>
+                    </div>
+                    <strong class="gn-main-compact__gateway">Gateway</strong>
+                    <small class="gn-main-compact__inference" data-compact-inference="nova">↓ inference request</small>
+                    <div class="gn-main-compact__endpoint">
+                      <strong>Inference cluster</strong><small>(llm-d, Dynamo, etc.)</small><span>Nova · inference endpoint</span>
+                    </div>
+                    <small class="gn-main-compact__response" data-compact-response="nova">← response to Hub</small>
+                    <p class="gn-main-compact__status" data-compact-status="nova">Eligible</p>
+                    <p class="gn-main-compact__signal" data-compact-signal="nova-queue" data-signal-level="normal">Queue depth · steady</p>
+                    <p class="gn-main-compact__signal" data-compact-signal="nova-kv" data-signal-level="normal">KV cache pressure · low</p>
+                  </article>
+                </div>
+                <p class="gn-main-compact__reject" data-compact-reject hidden>Request rejected at the Hub Gateway. No spoke or inference endpoint receives it.</p>
+              </div>
+              <figcaption>In this operator-configured hub-and-spoke example, the request enters through the Hub Gateway and uses one selected spoke Gateway. The inter-site hop uses mTLS. With polled signals enabled, the Hub Gateway reads load samples from its local Grid Operator, which polls the spoke operators. The gateway selects the inference site, and the serving stack schedules workers there. The released hub/site Helm example starts with static routes. Its test runner can enable operator-generated routing.</figcaption>
+              <div class="gn-flow-legend" aria-label="Diagram path legend">
+                <span><i class="gn-key gn-key--state" aria-hidden="true"></i>Control-plane state</span>
+                <span><i class="gn-key gn-key--config" aria-hidden="true"></i>Local configuration</span>
+                <span><i class="gn-key gn-key--request" aria-hidden="true"></i>Inference request →</span>
+                <span><i class="gn-key gn-key--secure" aria-hidden="true"></i>Authenticated Gateway hop, when configured</span>
+                <span><i class="gn-key gn-key--response" aria-hidden="true"></i>← Streamed response</span>
+              </div>
+            </figure>
+
+            <div class="gn-walkthrough" data-main-controls hidden>
+              <div class="gn-walkthrough__controls" role="group" aria-label="Control plane and routing walkthrough">
+                <button type="button" data-main-previous>Previous</button>
+                <button type="button" data-main-play>Play walkthrough</button>
+                <button type="button" data-main-next>Next step</button>
+                <button type="button" data-main-reset>Reset</button>
+              <span class="gn-walkthrough__count" data-main-count>Step 1 of 7</span>
+              </div>
+              <div class="gn-announcer gn-walkthrough__status" data-main-status role="status" aria-live="polite" aria-atomic="true">Route to Nova: the client enters through the Hub Gateway, crosses the configured authenticated hop, and reaches Nova inference.</div>
+            </div>
+
+            <noscript><p class="gn-static-note">This operator-configured hub-and-spoke example keeps the client at the Hub Gateway. New requests initially use Nova. Atlas can become a destination after its provider state reaches the hub and the Hub Gateway accepts updated configuration. When configured, rising queue depth or KV-cache pressure can shift new requests to Nova while Atlas remains eligible; when pressure eases, Atlas can receive more new traffic. After the Hub Gateway accepts Atlas withdrawal, new requests use Nova. An already-open Atlas stream can stay on its existing connection while that backend and connection remain available. If no destination is eligible, the Hub Gateway rejects the request. State exchange and configuration publication are control-plane paths; requests go through the selected spoke Gateway. The released hub/site Helm example starts with static routes, while its test runner can explicitly enable operator-generated routing.</p></noscript>
+            <details class="gn-walkthrough__outline">
+              <summary>Walkthrough outline</summary>
+              <ol class="gn-step-list" aria-label="How routing state changes">
+                <li data-main-step-item="0" aria-current="step"><strong>Route to Nova</strong></li>
+                <li data-main-step-item="1"><strong>Learn about Atlas</strong></li>
+                <li data-main-step-item="2"><strong>Accept the Atlas update</strong></li>
+                <li data-main-step-item="3"><strong>Rising pressure</strong></li>
+                <li data-main-step-item="4"><strong>Pressure eases</strong></li>
+                <li data-main-step-item="5"><strong>Withdraw Atlas</strong></li>
+                <li data-main-step-item="6"><strong>No eligible destination</strong></li>
+              </ol>
+            </details>
+
+            <section class="gn-signal-demo" aria-labelledby="gn-signal-title" data-signal-demo>
+              <div class="gn-signal-demo__heading">
+                <p class="gn-scenario__kicker">Optional load signals · when configured</p>
+                <h4 id="gn-signal-title">Both sites are eligible, but one is busier.</h4>
+              </div>
+                <div class="gn-signal-sites" data-signal-map data-signal-state="balanced" role="group" aria-label="Illustrative share of new requests across two permitted sites">
+                <article class="gn-signal-site" data-signal-site="west">
+                  <strong>Site West</strong>
+                  <span class="gn-signal-site__status" data-signal-site-status="west">Eligible</span>
+                  <small>Queue depth · waiting requests</small>
+                  <small>KV-cache fullness · pressure</small>
+                </article>
+                <article class="gn-signal-site" data-signal-site="east">
+                  <strong>Site East</strong>
+                  <span class="gn-signal-site__status" data-signal-site-status="east">Eligible</span>
+                  <small>Queue depth · waiting requests</small>
+                  <small>KV-cache fullness · pressure</small>
+                </article>
+                <div class="gn-signal-share" role="group" aria-label="Illustrative share of new requests">
+                  <div class="gn-signal-share__label"><span>Illustrative share of new requests</span><strong data-signal-ratio>West 50% · East 50%</strong></div>
+                  <div class="gn-signal-share__bar" aria-hidden="true"><span data-signal-share="west"></span><span data-signal-share="east"></span></div>
+                </div>
+              </div>
+              <div class="gn-signal-controls" role="group" aria-label="Illustrative load and availability states" data-signal-controls hidden>
+                <button type="button" data-signal-choice="balanced" aria-pressed="true">Similar pressure</button>
+                <button type="button" data-signal-choice="pressure" aria-pressed="false">Rising pressure</button>
+                <button type="button" data-signal-choice="unavailable" aria-pressed="false">Site unavailable</button>
+              </div>
+              <p class="gn-announcer" data-signal-status role="status" aria-live="polite">Both sites are eligible. With similar pressure, configured signals can share new requests across them.</p>
+              <p class="gn-static-note">Queue depth counts waiting requests. KV-cache fullness measures pressure; prefix affinity is separate and can favor a site already holding useful context. The 30/70 split of new requests is illustrative, not a guaranteed runtime split.</p>
+              <details class="gn-technical-note">
+                <summary>Routing implementation note</summary>
+                <p>The v0.3.2 pressure qualification exercises Grid’s <code>grid_site_route</code> path. This is distinct from Praxis AI’s <code>intelligent_route</code> contract. Grid selects the inference destination; an llm-d Endpoint Picker, when used, schedules workers inside that cluster. See the <a href="{{ (site.GetPage "/gateway/grid-evaluation").RelPermalink }}">evaluation guide</a> for the runnable scenario.</p>
+              </details>
+              <noscript><p class="gn-static-note">When configured, rising queue depth or KV-cache pressure can shift new requests to another permitted site while both stay eligible.</p></noscript>
+            </section>
+
+            <div class="gn-scenario__next">
+              <a class="mx-pillar__link" href="{{ $releaseSiteSelection.RelPermalink }}">Cross-site site selection · Grid {{ $catalog.default }} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="mx-pillar gn-scenario" role="tabpanel" id="gn-panel-region" aria-labelledby="gn-tab-region" tabindex="0" style="--c: var(--mx-c-region)">
+            <header class="gn-scenario__heading">
+              <p class="gn-scenario__kicker">Configured regional policy</p>
+              <h3>Route within geographic limits</h3>
+            </header>
+            <figure class="mx-stage gn-stage">
+              <div class="gn-stage__bar"><span>DNS ENTRY · GRID INFERENCE ROUTING</span></div>
+              <div class="gn-region-map" data-region-map data-region-state="preferred">
+                <svg class="gn-main-map gn-region-topology gn-region-desktop" viewBox="0 0 640 470" role="img" aria-labelledby="gn-geo-title gn-geo-desc">
+                  <title id="gn-geo-title">Global DNS selects a Gateway; Grid routes inference within US-East, US-Central, and US-West</title>
+                  <desc id="gn-geo-desc">A client sends a DNS query to a Route 53 example and a separate request directly to the selected public Gateway. Three aligned Kubernetes site containers show each Gateway and inference endpoint. If US-East inference is unavailable, Gateway US-East can forward to Gateway US-Central over an authenticated hop when configured, then use Central inference. DNS gateway selection and inference-site policy are separate decisions. In the denial state, US-West is blocked by policy and the selected Gateway rejects the request.</desc>
+                  <defs>
+                    <marker id="gn-region-dns-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--p-sky)"/></marker>
+                    <marker id="gn-region-request-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--p-violet-t)"/></marker>
+                    <marker id="gn-region-reject-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--p-red-t)"/></marker>
+                  </defs>
+                  <g class="gn-region-sites">
+                    <rect class="gn-cluster" x="10" y="145" width="200" height="310" rx="20"/>
+                    <rect class="gn-cluster" x="220" y="145" width="200" height="310" rx="20"/>
+                    <rect class="gn-cluster" x="430" y="145" width="200" height="310" rx="20"/>
+                    <text class="gn-cluster-label" x="28" y="170">US-EAST</text>
+                    <text class="gn-cluster-label" x="238" y="170">US-CENTRAL</text>
+                    <text class="gn-cluster-label" x="448" y="170">US-WEST</text>
+                  </g>
+                  <g class="gn-clients gn-region-client" transform="translate(72 50)">
+                    <circle r="21"/><circle class="gn-person" cy="-5" r="5"/><path class="gn-person" d="M-10 9a10 10 0 0 1 20 0"/>
+                    <text x="0" y="37">Client</text>
+                  </g>
+                  <g class="gn-region-dns-node" transform="translate(475 51)">
+                    <circle r="18"/><ellipse rx="7" ry="18"/><path d="M-17 0H17M-13-10H13M-13 10H13"/>
+                    <text x="25" y="-3">Global DNS</text><text class="gn-small-label" x="25" y="15">Route 53 example</text>
+                  </g>
+                  <g class="gn-region-paths" aria-hidden="true">
+                    <path class="gn-flow gn-flow--control is-visible" data-region-path="dns-query" d="M94 50C190 12 355 12 455 50" marker-end="url(#gn-region-dns-arrow)"/>
+                    <path class="gn-flow gn-flow--control is-visible" data-region-path="dns-east" d="M459 70C390 110 265 128 198 130C155 130 122 162 110 208" marker-end="url(#gn-region-dns-arrow)"/>
+                    <path class="gn-flow gn-flow--control" data-region-path="dns-central" d="M465 72C420 110 365 151 326 208" marker-end="url(#gn-region-dns-arrow)"/>
+                    <path class="gn-flow gn-flow--request is-visible" data-region-path="request-east" d="M90 67C128 97 137 165 115 208" marker-end="url(#gn-region-request-arrow)"/>
+                    <path class="gn-flow gn-flow--request" data-region-path="request-central" d="M93 65C180 90 310 101 372 132C390 141 369 171 340 208" marker-end="url(#gn-region-request-arrow)"/>
+                    <path class="gn-flow gn-flow--request is-visible" data-region-path="route-east" d="M110 298V346" marker-end="url(#gn-region-request-arrow)"/>
+                    <path class="gn-flow gn-flow--request" data-region-path="route-fallback-hop" d="M138 236 H292" marker-end="url(#gn-region-request-arrow)"/>
+                    <path class="gn-flow gn-flow--request" data-region-path="route-fallback" d="M320 262V346" marker-end="url(#gn-region-request-arrow)"/>
+                    <path class="gn-flow gn-flow--request" data-region-path="route-central" d="M320 262V346" marker-end="url(#gn-region-request-arrow)"/>
+                    <text class="gn-region-hop-label" data-region-hop-label x="215" y="206" text-anchor="middle">AUTHENTICATED HOP</text>
+                    <g class="gn-region-reject-mark" data-region-reject-mark="east">
+                      <circle cx="110" cy="319" r="11"/><path d="m106 315 8 8m0-8-8 8"/><text x="110" y="341">Rejected</text>
+                    </g>
+                  </g>
+                  <g class="gn-gateway is-entry" data-region-gateway="east" transform="translate(110 236)">
+                    <rect x="-26" y="-26" width="52" height="52" rx="15"/><path d="M-14-10h28v7h-28zM-14 3h28v7h-28z"/><circle cx="-8" cy="-6.5" r="1.5"/><circle cx="-8" cy="6.5" r="1.5"/>
+                    <text x="0" y="42">Gateway</text><text class="gn-gateway-state" data-region-gateway-state="east" x="0" y="58">Entry selected</text>
+                  </g>
+                  <g class="gn-gateway" data-region-gateway="central" transform="translate(320 236)">
+                    <rect x="-26" y="-26" width="52" height="52" rx="15"/><path d="M-14-10h28v7h-28zM-14 3h28v7h-28z"/><circle cx="-8" cy="-6.5" r="1.5"/><circle cx="-8" cy="6.5" r="1.5"/>
+                    <text x="0" y="42">Gateway</text><text class="gn-gateway-state" data-region-gateway-state="central" x="0" y="58">Available</text>
+                  </g>
+                  <g class="gn-gateway" data-region-gateway="west" transform="translate(530 236)">
+                    <rect x="-26" y="-26" width="52" height="52" rx="15"/><path d="M-14-10h28v7h-28zM-14 3h28v7h-28z"/><circle cx="-8" cy="-6.5" r="1.5"/><circle cx="-8" cy="6.5" r="1.5"/>
+                    <text x="0" y="42">Gateway</text><text class="gn-gateway-state" data-region-gateway-state="west" x="0" y="58">Available</text>
+                  </g>
+                  <g class="gn-endpoint is-selected" data-region-inference="east" transform="translate(110 365)">
+                    <path d="M-23-17h46v34h-46zM-17-9h34M-17 0h34M-17 9h24"/>
+                    <text x="0" y="40">Inference</text><text class="gn-small-label" x="0" y="56">endpoint</text><text class="gn-endpoint-state" data-region-inference-state="east" x="0" y="72">Selected</text>
+                  </g>
+                  <g class="gn-endpoint" data-region-inference="central" transform="translate(320 365)">
+                    <path d="M-23-17h46v34h-46zM-17-9h34M-17 0h34M-17 9h24"/>
+                    <text x="0" y="40">Inference</text><text class="gn-small-label" x="0" y="56">endpoint</text><text class="gn-endpoint-state" data-region-inference-state="central" x="0" y="72">Eligible</text>
+                  </g>
+                  <g class="gn-endpoint" data-region-inference="west" transform="translate(530 365)">
+                    <path d="M-23-17h46v34h-46zM-17-9h34M-17 0h34M-17 9h24"/>
+                    <text x="0" y="40">Inference</text><text class="gn-small-label" x="0" y="56">endpoint</text><text class="gn-endpoint-state" data-region-inference-state="west" x="0" y="72">Eligible</text>
+                  </g>
+                </svg>
+                <div class="gn-region-mobile" role="group" aria-label="Geographic routing sites and paths">
+                  <div class="gn-region-mobile__actors">
+                    <div class="gn-region-mobile__actor">
+                      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle cx="14" cy="10" r="3"/><path d="M7 22a7 7 0 0 1 14 0"/></svg>
+                      <strong>Client</strong>
+                    </div>
+                    <div class="gn-region-mobile__actor gn-region-mobile__actor--dns">
+                      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><ellipse cx="14" cy="14" rx="5" ry="12"/><path d="M2 14h24"/></svg>
+                      <span><strong>Global DNS</strong><small>Route 53 example</small></span>
+                    </div>
+                  </div>
+                  <div class="gn-region-mobile__paths" aria-label="Selected request path">
+                    <p><i class="gn-region-mobile__key gn-region-mobile__key--dns" aria-hidden="true"></i><span>DNS selection · Client → Global DNS → <strong data-region-dns-target>Gateway · US-East</strong></span></p>
+                    <p><i class="gn-region-mobile__key gn-region-mobile__key--request" aria-hidden="true"></i><span>Request · Client → <strong data-region-request-entry>Gateway · US-East</strong></span></p>
+                    <p><i class="gn-region-mobile__key gn-region-mobile__key--inference" aria-hidden="true"></i><span>Inference · <strong data-region-mobile-route>Gateway · US-East → local inference</strong></span></p>
+                  </div>
+                  <div class="gn-region-mobile__sites">
+                    <section class="gn-region-mobile__site" data-region-site-card="east" aria-labelledby="gn-region-mobile-east">
+                      <h4 id="gn-region-mobile-east">US-East</h4>
+                      <div class="gn-region-mobile__nodes">
+                        <div class="gn-region-mobile__node is-entry" data-region-gateway="east">
+                          <svg class="gn-region-mobile__component-icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="8" width="42" height="16" rx="3"/><rect x="5" y="28" width="42" height="16" rx="3"/><circle cx="12" cy="16" r="1.6"/><circle cx="12" cy="36" r="1.6"/></svg>
+                          <strong>Gateway</strong><small data-region-gateway-state="east">Entry selected</small>
+                        </div>
+                        <div class="gn-region-mobile__node is-selected" data-region-inference="east">
+                          <svg class="gn-region-mobile__component-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M7 11h38v30H7zM13 18h26M13 26h26M13 34h20"/></svg>
+                          <strong>Inference endpoint</strong><small data-region-inference-state="east">Selected</small>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="gn-region-mobile__site" data-region-site-card="central" aria-labelledby="gn-region-mobile-central">
+                      <h4 id="gn-region-mobile-central">US-Central</h4>
+                      <div class="gn-region-mobile__nodes">
+                        <div class="gn-region-mobile__node" data-region-gateway="central">
+                          <svg class="gn-region-mobile__component-icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="8" width="42" height="16" rx="3"/><rect x="5" y="28" width="42" height="16" rx="3"/><circle cx="12" cy="16" r="1.6"/><circle cx="12" cy="36" r="1.6"/></svg>
+                          <strong>Gateway</strong><small data-region-gateway-state="central">Available</small>
+                        </div>
+                        <div class="gn-region-mobile__node" data-region-inference="central">
+                          <svg class="gn-region-mobile__component-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M7 11h38v30H7zM13 18h26M13 26h26M13 34h20"/></svg>
+                          <strong>Inference endpoint</strong><small data-region-inference-state="central">Eligible</small>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="gn-region-mobile__site" data-region-site-card="west" aria-labelledby="gn-region-mobile-west">
+                      <h4 id="gn-region-mobile-west">US-West</h4>
+                      <div class="gn-region-mobile__nodes">
+                        <div class="gn-region-mobile__node" data-region-gateway="west">
+                          <svg class="gn-region-mobile__component-icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="8" width="42" height="16" rx="3"/><rect x="5" y="28" width="42" height="16" rx="3"/><circle cx="12" cy="16" r="1.6"/><circle cx="12" cy="36" r="1.6"/></svg>
+                          <strong>Gateway</strong><small data-region-gateway-state="west">Available</small>
+                        </div>
+                        <div class="gn-region-mobile__node" data-region-inference="west">
+                          <svg class="gn-region-mobile__component-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M7 11h38v30H7zM13 18h26M13 26h26M13 34h20"/></svg>
+                          <strong>Inference endpoint</strong><small data-region-inference-state="west">Eligible</small>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+                <div class="gn-region-legend"><span><i class="gn-region-mobile__key gn-region-mobile__key--dns" aria-hidden="true"></i>DNS selection</span><span><i class="gn-region-mobile__key gn-region-mobile__key--request" aria-hidden="true"></i>Request and inference path</span></div>
+              </div>
+              <div class="gn-choice-controls" role="group" aria-label="Geographic routing scenario" data-region-controls hidden>
+                <button type="button" data-region-choice="preferred" aria-pressed="true">US-East available</button>
+                <button type="button" data-region-choice="fallback" aria-pressed="false">US-East inference unavailable</button>
+                <button type="button" data-region-choice="gateway" aria-pressed="false">US-East gateway unavailable</button>
+                <button type="button" data-region-choice="forbidden" aria-pressed="false">Only US-West inference available</button>
+              </div>
+              <p class="gn-announcer" role="status" aria-live="polite">Global DNS selects the US-East gateway. The request enters there, and Grid selects US-East inference.</p>
+              <figcaption>Health checks and DNS caching can delay which public Gateway a client reaches; after entry, Gateway policy decides which inference sites are permitted.</figcaption>
+              <noscript><p class="gn-static-note">If US-East inference is unavailable, the request still enters Gateway US-East, then can cross its configured authenticated hop to Gateway US-Central for inference when policy allows. If the US-East Gateway is unavailable, DNS can direct new clients to Gateway US-Central; health checks and cached DNS answers can delay that change. If only US-West inference remains, the selected Gateway rejects the request because policy blocks US-West.</p></noscript>
+            </figure>
+            <div class="gn-scenario__next">
+              <a class="mx-pillar__link" href="{{ $releaseRouting.RelPermalink }}">Regional routing policy · Grid {{ $catalog.default }} <span aria-hidden="true">→</span></a>
+              <details class="gn-related-links">
+                <summary>Related examples</summary>
+                <a class="mx-pillar__link" href="https://github.com/praxis-proxy/demos/tree/main/demos/grid-glb-demo">Grid GLB demo <span aria-hidden="true">→</span></a>
+                <a class="mx-pillar__link" href="https://github.com/praxis-proxy/demos/tree/main/demos/grid-route53-edge-entry">Route 53 edge-entry integration <span aria-hidden="true">→</span></a>
+              </details>
+            </div>
+          </div>
+
+          <div class="mx-pillar gn-scenario" role="tabpanel" id="gn-panel-burst" aria-labelledby="gn-tab-burst" tabindex="0" style="--c: var(--mx-c-burst)">
+            <header class="gn-scenario__heading">
+              <p class="gn-scenario__kicker">Priority groups · external overflow is experimental</p>
+              <h3>When local capacity runs out</h3>
+              <p>Use eligible local capacity first, then permitted remote capacity, then approved external capacity. Putting external providers last can reduce external calls and help limit spend. This illustrates priority fallback; it does not calculate costs or billing.</p>
+            </header>
+            <figure class="mx-stage gn-stage">
+              <div class="gn-stage__bar"><span>DESTINATION PRIORITY</span><span class="gn-experimental-label">External overflow · Experimental</span></div>
+              <div class="gn-diagram-scroll" tabindex="0" role="region" aria-label="Priority bursting diagram. Use left and right arrows, Home, End, or horizontal scrolling to inspect all capacity tiers." aria-keyshortcuts="ArrowLeft ArrowRight Home End">
+                <svg class="gn-burst-map" viewBox="0 0 900 350" role="img" aria-labelledby="gn-burst-title gn-burst-desc" data-burst-map data-burst-state="local">
+                  <title id="gn-burst-title">Use eligible local capacity first, then permitted remote capacity, then approved external capacity</title>
+                  <desc id="gn-burst-desc">Gateway A selects preferred local capacity first, permitted remote capacity second, and an approved external provider last. External overflow is part of an experimental integration.</desc>
+                  <defs><marker id="gn-burst-request" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-violet-t)"/></marker><marker id="gn-burst-response" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-green-t)"/></marker></defs>
+                  <g class="gn-burst-gateway" transform="translate(112 168)">
+                    <circle r="38"/><path d="M-16-9h32v7h-32zM-16 5h32v7h-32z"/><circle cx="-9" cy="-5.5" r="1.8"/><circle cx="-9" cy="8.5" r="1.8"/>
+                    <text x="0" y="63">Gateway A</text>
+                  </g>
+                  <g class="gn-tier" data-burst-tier="local" transform="translate(335 92)">
+                    <circle class="gn-tier-orbit" r="60"/><circle class="gn-tier-node" r="27"/><path d="M-13-9h26v18h-26zM-8-4h16M-8 2h16"/>
+                    <text x="0" y="-78">1 · Preferred local</text><text class="gn-tier-status" data-burst-status="local" x="0" y="-64">Available</text>
+                  </g>
+                  <g class="gn-tier" data-burst-tier="remote" transform="translate(520 170)">
+                    <circle class="gn-tier-orbit" r="60"/><circle class="gn-tier-node" r="27"/><path d="M-13-9h26v18h-26zM-8-4h16M-8 2h16"/>
+                    <text x="0" y="-78">2 · Other fleet sites</text><text class="gn-tier-status" data-burst-status="remote" x="0" y="-64">Available</text>
+                  </g>
+                  <g class="gn-tier gn-tier--experimental" data-burst-tier="external" transform="translate(720 245)">
+                    <circle class="gn-tier-orbit" r="60"/><circle class="gn-tier-node" r="27"/><path d="M-13-9h26v18h-26zM-8-4h16M-8 2h16"/>
+                    <text x="0" y="-78">3 · Approved external</text><text class="gn-tier-status" data-burst-status="external" x="0" y="-64">Experimental · available</text>
+                  </g>
+                  <path class="gn-burst-route" data-burst-route="local" d="M150 168 C220 166 250 92 308 92" marker-end="url(#gn-burst-request)"/>
+                  <path class="gn-burst-route" data-burst-route="remote" d="M150 168 C250 176 386 170 493 170" marker-end="url(#gn-burst-request)"/>
+                  <path class="gn-burst-route" data-burst-route="external" d="M150 168 C270 236 520 250 693 245" marker-end="url(#gn-burst-request)"/>
+                  <path class="gn-burst-return" data-burst-return="local" d="M316 111 C250 112 220 182 150 184" marker-end="url(#gn-burst-response)"/>
+                  <path class="gn-burst-return" data-burst-return="remote" d="M500 187 C386 190 250 192 150 184" marker-end="url(#gn-burst-response)"/>
+                  <path class="gn-burst-return" data-burst-return="external" d="M693 245 C520 268 270 220 150 184" marker-end="url(#gn-burst-response)"/>
+                  <text class="gn-burst-result" data-burst-result x="462" y="330" text-anchor="middle">New request selects preferred local capacity.</text>
+                </svg>
+              </div>
+              <div class="gn-burst-compact">
+                <article data-burst-tier="local" class="is-selected"><strong>1 · Preferred local</strong><span data-burst-status="local">Available · selected</span></article>
+                <article data-burst-tier="remote"><strong>2 · Other fleet sites</strong><span data-burst-status="remote">Available · waiting</span></article>
+                <article data-burst-tier="external" class="gn-tier--experimental"><strong>3 · Approved external</strong><span data-burst-status="external">Experimental · waiting</span></article>
+                <p data-burst-compact-result>New requests select preferred local capacity.</p>
+              </div>
+              <fieldset class="gn-availability" data-burst-controls hidden>
+                <legend>Change destination availability</legend>
+                <label><input type="checkbox" data-capacity="local" checked> Preferred local available</label>
+                <label><input type="checkbox" data-capacity="remote" checked> Other fleet sites available</label>
+                <label><input type="checkbox" data-capacity="external" checked> Approved external available</label>
+              </fieldset>
+              <p class="gn-announcer" data-burst-status role="status" aria-live="polite">Preferred local capacity is active. Lower-priority destinations wait.</p>
+              <figcaption>This interaction illustrates configured priority order; weights balance requests within the active group. Existing streams stay on their selected path.</figcaption>
+            </figure>
+            <div class="gn-scenario__next">
+              <a class="mx-pillar__link" href="https://github.com/praxis-proxy/experimental/tree/main/demos/grid-cloud-burst">Experimental cloud-burst demo <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="mx-pillar gn-scenario" role="tabpanel" id="gn-panel-security" aria-labelledby="gn-tab-security" tabindex="0" style="--c: var(--mx-c-security)">
+            <header class="gn-scenario__heading">
+              <p class="gn-scenario__kicker">Configured security controls</p>
+              <h3>Trust sites. Protect requests.</h3>
+              <p>Grid checks which sites may publish state. Gateways check where a request may go. For an approved external route, the outbound Gateway adds that provider’s credential.</p>
+            </header>
+            <figure class="mx-stage gn-stage">
+              <div class="gn-stage__bar"><span>TRUSTED STATE · PERMITTED ROUTE · VERIFIED HOP</span><span>Controls depend on configuration</span></div>
+              <div class="gn-security-mobile-flow" data-security-mobile-flow hidden>
+                <strong class="gn-security-mobile-flow__title">Gateway A · final outbound hop</strong>
+                <div class="gn-security-mobile-flow__source"><strong>Local Secret</strong><span>Provider credential source, not a client credential</span></div>
+                <span class="gn-security-mobile-flow__arrow" aria-hidden="true">↓</span>
+                <div class="gn-security-mobile-flow__inject"><strong>Outbound request</strong><span>Gateway A injects the selected provider credential for the final call</span></div>
+                <span class="gn-security-mobile-flow__arrow" aria-hidden="true">→</span>
+                <div class="gn-security-mobile-flow__provider"><strong>Approved external provider</strong><span>Only this selected provider receives the credential</span></div>
+              </div>
+              <div class="gn-diagram-scroll" tabindex="0" role="region" aria-label="Security boundary diagram. Use left and right arrows, Home, End, or horizontal scrolling to inspect both sites and the external route." aria-keyshortcuts="ArrowLeft ArrowRight Home End">
+                <svg class="gn-security-map" viewBox="0 0 980 530" role="img" aria-labelledby="gn-security-title gn-security-desc" data-security-map data-trust="trusted" data-access="permitted" data-external="off">
+                  <title id="gn-security-title">Grid site trust and access rules gate routing, while provider credentials stay at the final outbound Gateway</title>
+                  <desc id="gn-security-desc">A participating site presents its identity to configured peer trust before its state is accepted. The remote inference route runs from Gateway A to Gateway B over a secured, authenticated hop when configured, then to the permitted inference endpoint. A local secret supplies the selected provider credential only to Gateway A's approved final outbound request. The provider credential is not a client credential and never travels through shared state.</desc>
+                  <defs><marker id="gn-security-state-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-sky)"/></marker><marker id="gn-security-request-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-violet-t)"/></marker><marker id="gn-security-secret-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-amber-t)"/></marker></defs>
+                  <rect class="gn-security-site" x="38" y="55" width="405" height="330" rx="24"/>
+                  <rect class="gn-security-site" x="538" y="55" width="405" height="330" rx="24"/>
+                  <text class="gn-cluster-label" x="62" y="86">SITE WEST · KUBERNETES</text>
+                  <text class="gn-cluster-label" x="562" y="86">SITE EAST · KUBERNETES</text>
+                  <g class="gn-security-operator" transform="translate(240 145)">
+                    <circle r="26"/><path d="M-11 0h22M0-11v22M-8-8l16 16M8-8-8 8"/>
+                    <text x="0" y="47">Grid Operator</text><text class="gn-small-label" x="0" y="65">site identity presented</text>
+                  </g>
+                  <g class="gn-security-operator" transform="translate(740 145)">
+                    <circle r="26"/><path d="M-11 0h22M0-11v22M-8-8l16 16M8-8-8 8"/>
+                    <text x="0" y="47">Grid Operator</text><text class="gn-small-label" x="0" y="65">peer identity checked</text>
+                  </g>
+                  <path class="gn-security-state" data-security-flow="state" d="M272 145 H704" marker-end="url(#gn-security-state-arrow)"/>
+                  <text class="gn-security-flow-label" x="490" y="112" text-anchor="middle">CONTROL-PLANE STATE · encryption if configured</text>
+                  <g class="gn-trust-stamp" data-security-stamp="trust" transform="translate(480 160)">
+                    <circle r="17"/><path d="m-7 0 5 5 10-11"/>
+                    <text class="gn-trust-copy" data-security-copy="trust" x="0" y="40">Trusted site</text>
+                  </g>
+                  <g class="gn-access-gate" transform="translate(850 222)">
+                    <path d="M-22 0v-10a22 22 0 0 1 44 0V0M-28 0h56v48h-56z"/>
+                    <text x="0" y="70">Destination policy</text>
+                    <text class="gn-small-label" data-security-copy="access" x="0" y="87">Destination permitted</text>
+                  </g>
+                  <g class="gn-security-gateway" transform="translate(240 310)">
+                    <rect x="-37" y="-29" width="74" height="58" rx="16"/><path d="M-20-10h40v8h-40zM-20 5h40v8h-40z"/>
+                    <text x="0" y="51">Gateway A</text>
+                  </g>
+                  <g class="gn-security-gateway" data-security-peer-gateway transform="translate(740 270)">
+                    <rect x="-37" y="-29" width="74" height="58" rx="16"/><path d="M-20-10h40v8h-40zM-20 5h40v8h-40z"/>
+                    <text x="0" y="51">Gateway B</text>
+                  </g>
+                  <g class="gn-security-endpoint" data-security-destination transform="translate(740 345)">
+                    <path d="M-25-18h50v36h-50zM-18-9h36M-18 0h36M-18 9h24"/>
+                    <text x="0" y="45">Inference endpoint</text>
+                  </g>
+                  <text class="gn-transport-label" x="490" y="262" text-anchor="middle">GATEWAY A ↔ GATEWAY B · mTLS WHEN CONFIGURED</text>
+                  <path class="gn-security-data" d="M278 310 C390 280 570 250 704 270" marker-end="url(#gn-security-request-arrow)"/>
+                  <path class="gn-security-route" d="M740 299 V326" marker-end="url(#gn-security-request-arrow)"/>
+                  <g class="gn-local-secret" data-security-secret transform="translate(104 340)">
+                    <path d="M-12-4a10 10 0 1 1 20 0c0 5-4 8-10 8h-17v-8h7m3 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/>
+                    <text x="12" y="29">Local Secret</text>
+                  </g>
+                  <path class="gn-secret-injection" data-security-flow="secret" d="M140 338 C172 333 190 323 204 316" marker-end="url(#gn-security-secret-arrow)"/>
+                  <rect class="gn-external-zone" x="518" y="405" width="425" height="100" rx="20"/>
+                  <text class="gn-cluster-label" x="542" y="430">EXTERNAL PROVIDER</text>
+                  <text class="gn-external-placeholder" x="730" y="472">Local external route · toggle to show</text>
+                  <path class="gn-external-route" data-security-flow="external" d="M278 326 C405 354 632 405 802 454" marker-end="url(#gn-security-request-arrow)"/>
+                  <g class="gn-external-provider" data-security-external-node transform="translate(842 458)">
+                    <path d="M-29-19h58v38h-58zM-20-9h40M-20 0h40M-20 9h27"/>
+                    <text x="0" y="39">Approved provider</text>
+                  </g>
+                  <g class="gn-token" data-security-token transform="translate(660 465)">
+                    <path d="M-10-5a8 8 0 1 1 16 0c0 4-3 7-8 7h-15v-7h7m3 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/>
+                    <text x="0" y="25">Selected provider credential</text>
+                  </g>
+                  <text class="gn-security-reject" data-security-reject x="480" y="218" text-anchor="middle">Untrusted state is rejected before routing.</text>
+                  <text class="gn-security-block" data-security-block x="480" y="380" text-anchor="middle">Blocked destinations stay out of the route.</text>
+                </svg>
+              </div>
+              <div class="gn-security-controls" data-security-controls hidden>
+                <fieldset>
+                  <legend>Remote site identity</legend>
+                  <label><input type="radio" name="gn-trust" value="trusted" checked> Trusted site</label>
+                  <label><input type="radio" name="gn-trust" value="untrusted"> Untrusted site</label>
+                </fieldset>
+                <fieldset>
+                  <legend>Remote destination policy</legend>
+                  <label><input type="radio" name="gn-access" value="permitted" checked> Permitted destination</label>
+                  <label><input type="radio" name="gn-access" value="blocked"> Blocked destination</label>
+                </fieldset>
+                <fieldset>
+                  <legend>Separate local external route</legend>
+                  <label><input type="checkbox" data-security-external> Send approved external request</label>
+                </fieldset>
+              </div>
+              <p class="gn-announcer" data-security-status role="status" aria-live="polite">Configured trust accepts the remote site state. When configured, mTLS verifies the Gateway peers on the inter-site hop.</p>
+              <noscript><p class="gn-static-note">Configured peer trust controls whether remote site state is accepted; destination policy controls the inference route; mTLS can verify both Gateway peers on the inter-site hop. Separately, an approved external request uses a local secret at the final outbound Gateway. This provider credential is not a client credential and stays out of shared state.</p></noscript>
+              <figcaption>Site trust is not tenant-to-model authorization. Transport verification and application authorization are separate controls. Transport verification checks the gateway’s peer identity on the connection, while application authorization decides whether the caller may use the requested model. If the selected inference endpoint requires a credential, the outbound gateway can inject its configured provider key or token on the caller’s behalf, keeping it separate from the caller’s own credential.</figcaption>
+            </figure>
+            <div class="gn-scenario__next">
+              <a class="mx-pillar__link" href="{{ $releaseAuth.RelPermalink }}">Grid security and access policy · Grid {{ $catalog.default }} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="mx-pillar gn-scenario" role="tabpanel" id="gn-panel-quota" aria-labelledby="gn-tab-quota" tabindex="0" style="--c: var(--mx-c-quota)">
+            <header class="gn-scenario__heading">
+              <h3>Share one token budget across gateways <span class="gn-experimental-label">Experimental</span></h3>
+            </header>
+            <figure class="mx-stage gn-stage">
+              <div class="gn-stage__bar"><span>ILLUSTRATIVE TOKEN COSTS</span><span>Separate balances for Alice and Bob</span></div>
+              <div class="gn-quota-compact">
+                <div class="gn-quota-compact__balance">
+                  <span data-quota-user-label>Alice’s token budget</span>
+                  <strong data-quota-compact-remaining>300 tokens</strong>
+                  <small data-quota-compact-result>No request yet</small>
+                </div>
+                <div class="gn-quota-compact__gateways">
+                  <div><span>US-East</span><strong>Gateway A</strong><small>→ selected inference</small></div>
+                  <div><span>US-Central</span><strong>Gateway B</strong><small>→ selected inference</small></div>
+                </div>
+              </div>
+              <div class="gn-diagram-scroll" tabindex="0" role="region" aria-label="Shared admission budget diagram. Use left and right arrows, Home, End, or horizontal scrolling to inspect both locations." aria-keyshortcuts="ArrowLeft ArrowRight Home End">
+                <svg class="gn-quota-map" viewBox="0 0 900 495" role="img" aria-labelledby="gn-quota-title gn-quota-desc" data-quota-map data-quota-state="idle">
+                  <title id="gn-quota-title">Separate 300-token budgets for Alice and Bob across two gateways</title>
+                  <desc id="gn-quota-desc">Gateway A in US-East and Gateway B in US-Central enforce the same balance for the selected user. Each user has a separate budget. Admitted requests continue from each gateway to its selected inference destination. Requests that exceed the remaining tokens stop at the gateway and do not reach inference.</desc>
+                  <defs><marker id="gn-quota-request-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-violet-t)"/></marker><marker id="gn-quota-response-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="var(--p-green-t)"/></marker></defs>
+                  <rect class="gn-quota-site" x="36" y="40" width="350" height="208" rx="24"/>
+                  <rect class="gn-quota-site" x="514" y="40" width="350" height="208" rx="24"/>
+                  <text class="gn-cluster-label" x="58" y="72">US-EAST</text>
+                  <text class="gn-cluster-label" x="536" y="72">US-CENTRAL</text>
+                  <g class="gn-quota-client" transform="translate(82 145)"><circle r="20"/><circle class="gn-person" cy="-5" r="4"/><path class="gn-person" d="M-8 7c2-8 14-8 16 0"/><text x="0" y="38" data-quota-client>Alice</text></g>
+                  <g class="gn-quota-gateway" transform="translate(205 145)"><circle r="31"/><path d="M-15-8h30v7h-30zM-15 5h30v7h-30z"/><text x="0" y="54">Gateway A</text></g>
+                  <g class="gn-quota-endpoint" data-quota-endpoint="a" transform="translate(324 145)"><path d="M-17-14h34v28h-34zM-12-7h24M-12 0h24M-12 7h16"/><text x="0" y="39">Inference cluster</text></g>
+                  <g class="gn-quota-client" transform="translate(560 145)"><circle r="20"/><circle class="gn-person" cy="-5" r="4"/><path class="gn-person" d="M-8 7c2-8 14-8 16 0"/><text x="0" y="38" data-quota-client>Alice</text></g>
+                  <g class="gn-quota-gateway" transform="translate(683 145)"><circle r="31"/><path d="M-15-8h30v7h-30zM-15 5h30v7h-30z"/><text x="0" y="54">Gateway B</text></g>
+                  <g class="gn-quota-endpoint" data-quota-endpoint="b" transform="translate(802 145)"><path d="M-17-14h34v28h-34zM-12-7h24M-12 0h24M-12 7h16"/><text x="0" y="39">Inference cluster</text></g>
+                  <path class="gn-quota-request" data-quota-flow="request-a" d="M103 145 H169" marker-end="url(#gn-quota-request-arrow)"/>
+                  <path class="gn-quota-request" data-quota-flow="request-b" d="M581 145 H647" marker-end="url(#gn-quota-request-arrow)"/>
+                  <path class="gn-quota-request" data-quota-flow="route-a" d="M236 145 H292" marker-end="url(#gn-quota-request-arrow)"/>
+                  <path class="gn-quota-request" data-quota-flow="route-b" d="M714 145 H770" marker-end="url(#gn-quota-request-arrow)"/>
+                  <path class="gn-quota-return" data-quota-flow="return-a" d="M292 165 H236" marker-end="url(#gn-quota-response-arrow)"/>
+                  <path class="gn-quota-return" data-quota-flow="return-b" d="M770 165 H714" marker-end="url(#gn-quota-response-arrow)"/>
+                  <path class="gn-budget-link" d="M205 188 C215 278 328 310 360 331"/>
+                  <path class="gn-budget-link" d="M683 188 C671 278 567 310 540 331"/>
+                  <text class="gn-budget-link-label" x="206" y="273">same budget</text>
+                  <text class="gn-budget-link-label" x="682" y="273">same budget</text>
+                  <g class="gn-budget-meter" transform="translate(450 370)">
+                    <circle class="gn-budget-ring" r="100"/>
+                    <text class="gn-budget-caption" data-quota-user-label x="0" y="-20">ALICE’S TOKEN BUDGET</text>
+                    <text class="gn-budget-remaining" data-quota-remaining x="0" y="10">300 tokens</text>
+                    <text class="gn-budget-foot" x="0" y="32">illustrative tokens</text>
+                    <text class="gn-budget-result" data-quota-result x="0" y="63">No request yet</text>
+                  </g>
+                  <g class="gn-quota-reject" data-quota-reject="a" transform="translate(275 145)"><circle r="20"/><path d="m-8-8 16 16m0-16-16 16"/></g>
+                  <g class="gn-quota-reject" data-quota-reject="b" transform="translate(753 145)"><circle r="20"/><path d="m-8-8 16 16m0-16-16 16"/></g>
+                </svg>
+              </div>
+              <p class="gn-quota-balances">Alice <strong data-quota-balance="alice">300 tokens</strong> · Bob <strong data-quota-balance="bob">300 tokens</strong></p>
+              <div class="gn-quota-controls" data-quota-controls hidden>
+                <label>Send as <select data-quota-user><option value="alice">Alice</option><option value="bob">Bob</option></select></label>
+                <button type="button" data-quota-send="a" data-quota-cost="30">Send via Gateway A · 30 tokens</button>
+                <button type="button" data-quota-send="b" data-quota-cost="50">Send via Gateway B · 50 tokens</button>
+                <button type="button" data-quota-reset>Reset both token budgets</button>
+              </div>
+              <p class="gn-announcer" data-quota-status role="status" aria-live="polite">Alice and Bob each have 300 tokens. Either gateway draws from the selected user’s balance.</p>
+              <noscript><p class="gn-static-note">Alice spends 30 tokens via Gateway A, then 50 via Gateway B. Alice has 220 tokens left. Bob still has 300.</p></noscript>
+            </figure>
+            <div class="gn-scenario__next">
+              <a class="mx-pillar__link" href="https://github.com/praxis-proxy/experimental/tree/main/demos/grid-distributed-token-rate-limit">Experimental distributed token budget demo <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gn-topology-compare" aria-labelledby="gn-topology-title">
+    <header class="gn-topology-compare__header">
+      <p class="gn-scenario__kicker">Deployment patterns</p>
+      <h2 id="gn-topology-title">Discovery, enrollment, and request entry are separate.</h2>
+    </header>
+    <div class="gn-topology-compare__grid">
+      <article class="gn-topology-model">
+        <h3>Peer-to-peer sites</h3>
+        <div class="gn-topology-model__flow" aria-label="Operators exchange state between peer sites">
+          <span>Grid Operator · Site A</span><b aria-hidden="true">↔</b><span>Grid Operator · Site B</span>
+        </div>
+        <p><strong>Operator discovery</strong> SWIM can discover peers from configured seeds; Local membership lists peers in configuration.</p>
+        <p><strong>Enrollment and trust</strong> Site identity and peer trust are configured separately from discovery.</p>
+        <p><strong>Request entry</strong> A client enters an exposed Gateway. A permitted remote route can continue to the Gateway at another site, then inference.</p>
+      </article>
+      <article class="gn-topology-model">
+        <h3>Hub/site · default Helm route</h3>
+        <div class="gn-topology-model__flow" aria-label="A request enters the hub Gateway, crosses to the site Gateway, and reaches inference">
+          <span>Client</span><b aria-hidden="true">→</b><span>Gateway · Hub</span><b aria-hidden="true">→</b><span>Gateway · Site</span><b aria-hidden="true">→</b><span>Inference</span>
+        </div>
+        <p><strong>Operator discovery</strong> The site operator uses the configured hub seed; operators exchange peer state separately from requests.</p>
+        <p><strong>Enrollment</strong> The site redeems a separate invitation through the enrollment service to receive its identity.</p>
+        <p><strong>Static routes by default</strong> The hub/site Helm values route from the Hub Gateway to listed Site Gateways. Operator-generated routing is a separate variant.</p>
+        <p class="gn-topology-model__variant"><strong>Operator-generated variant</strong> The hub/site E2E script can select <code>HUB_ROUTER=operator</code>; this is not enabled by the default Helm values. <a href="https://github.com/praxis-proxy/grid/blob/v0.3.2/scripts/e2e-hub-site.sh">See the v0.3.2 runner</a>.</p>
+      </article>
+    </div>
+    <p class="gn-topology-compare__link"><a href="{{ $releaseOverview.RelPermalink }}">Grid architecture overview · Grid {{ $catalog.default }} <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="gn-next" aria-labelledby="gn-next-title">
+    <div class="gn-next__inner">
+      <header class="gn-next__header">
+        <p class="mx-eyebrow">Choose a next task</p>
+        <h2 id="gn-next-title">Try Grid on Kind.<br><span>Install Grid on existing clusters.</span></h2>
+      </header>
+      <div class="gn-guide-links gn-guide-links--actions">
+        <article class="gn-guide-card">
+          <span>Evaluation · Kind harness</span>
+          <strong>Try Grid on Kind</strong>
+          <small>Choose a runnable evaluation with prerequisites and resource costs; these commands target Grid {{ $catalog.default }}.</small>
+          <div class="gn-guide-card__links">
+            <a href="{{ (site.GetPage "/gateway/grid-evaluation").RelPermalink }}">Evaluation and E2E guide · Grid v0.3.2 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="gn-guide-card">
+          <span>Installation · Existing clusters</span>
+          <strong>Install Grid on existing clusters</strong>
+          <small>Follow the selected version’s prerequisites and rollout procedure.</small>
+          <div class="gn-guide-card__links">
+            <a href="{{ $releaseInstall.RelPermalink }}">Grid {{ $catalog.default }} installation guide <span aria-hidden="true">→</span></a>
+            <a href="{{ $developmentInstall.RelPermalink }}">Development installation guide · unreleased <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="gn-scope-link">Review the <a href="{{ $releaseScope.RelPermalink }}">release scope and limitations</a> before deployment.</p>
+      <details class="gn-release-note">
+        <summary>Source and release context</summary>
+        <p>Grid, Praxis AI, and Praxis releases are selected independently; their version numbers do not establish a tested compatibility set.</p>
+      </details>
+    </div>
+  </section>
+</div>
