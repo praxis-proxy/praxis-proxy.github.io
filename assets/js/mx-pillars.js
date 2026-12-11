@@ -6,8 +6,9 @@
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const pause = root.querySelector('[data-mx-pause]');
+  const manual = root.hasAttribute('data-mx-pillars-manual');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let auto = !reduced.matches;
+  let auto = !manual && !reduced.matches;
 
   const select = (index, focus) => {
     tabs.forEach((tab, i) => {
@@ -38,12 +39,14 @@
     });
   });
 
-  pause.addEventListener('click', () => {
-    const paused = pause.getAttribute('aria-pressed') !== 'true';
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.lastElementChild.textContent = paused ? 'Play animations' : 'Pause animations';
-    root.classList.toggle('is-paused', paused);
-  });
+  if (pause) {
+    pause.addEventListener('click', () => {
+      const paused = pause.getAttribute('aria-pressed') !== 'true';
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.lastElementChild.textContent = paused ? 'Play animations' : 'Pause animations';
+      root.classList.toggle('is-paused', paused);
+    });
+  }
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => root.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(root);
