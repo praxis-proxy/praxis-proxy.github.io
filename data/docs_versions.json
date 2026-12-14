@@ -8,7 +8,7 @@
       "default": "v0.8.0",
       "development": {
         "ref": "main",
-        "sha": "b102332f8bdc3a931e73a28dca513044d46abb50"
+        "sha": "64ad60c44ea51cd4d01539ac645f3b772f789199"
       },
       "exclude": [
         "docs/proposals/**"
@@ -64,10 +64,10 @@
       "name": "Praxis AI",
       "description": "An AI gateway built on the Praxis proxy runtime.",
       "content_root": "docs",
-      "default": "v0.13.0",
+      "default": "v0.14.0",
       "development": {
         "ref": "main",
-        "sha": "bcdcfdbcf9635ea1192b62088355fc98090da15e"
+        "sha": "b71d3b3b5b0a7778f7fea022c55fec83afbbd147"
       },
       "status": "Praxis AI is alpha software; APIs and configuration may change before v1.0.0.",
       "extra_assets": [
@@ -86,11 +86,18 @@
       ],
       "releases": [
         {
+          "version": "v0.14.0",
+          "label": "v0.14.0 (alpha)",
+          "tag": "v0.14.0",
+          "sha": "3afe6ebcfb193eec1b4a18c792e30fb4e5242b86",
+          "default": true
+        },
+        {
           "version": "v0.13.0",
           "label": "v0.13.0 (alpha)",
           "tag": "v0.13.0",
           "sha": "4581abd027f36e9223792f75ea4ec0e5fc1e14ad",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.12.1",
@@ -163,10 +170,10 @@
       "description": "A policy runtime for authorization, identity, delegation, and data controls.",
       "content_root": "docs/content",
       "release_policy": "published",
-      "default": "v0.7.0",
+      "default": "v0.8.0",
       "development": {
         "ref": "main",
-        "sha": "b8383d5a56664fb38db4ed0eebacd9529122b5bb"
+        "sha": "af73da03957bd9d58387d9a0e224413614445f74"
       },
       "status": "The public API is still evolving; breaking changes are documented in the changelog.",
       "exclude": [],
@@ -181,11 +188,18 @@
       ],
       "releases": [
         {
+          "version": "v0.8.0",
+          "label": "v0.8.0",
+          "tag": "v0.8.0",
+          "sha": "361af132f52044968567732e5ef34319c67eca20",
+          "default": true
+        },
+        {
           "version": "v0.7.0",
           "label": "v0.7.0",
           "tag": "v0.7.0",
           "sha": "156d253ef7d93a163c92493b40ff38aa743ffd96",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.4.0",
@@ -210,7 +224,7 @@
       "default": "v0.3.2",
       "development": {
         "ref": "main",
-        "sha": "6217fb7ae3f7a05669211f148a46683a93f39d3b"
+        "sha": "c28326e91f574ac233ae5ecbeeeee508d3e450d0"
       },
       "status": "Grid is a technical preview; review its release-scoped deployment requirements and limitations.",
       "exclude": [],
