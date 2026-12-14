@@ -64,7 +64,7 @@
       "name": "Praxis AI",
       "description": "An AI gateway built on the Praxis proxy runtime.",
       "content_root": "docs",
-      "default": "v0.13.0",
+      "default": "v0.14.0",
       "development": {
         "ref": "main",
         "sha": "bcdcfdbcf9635ea1192b62088355fc98090da15e"
@@ -86,11 +86,18 @@
       ],
       "releases": [
         {
+          "version": "v0.14.0",
+          "label": "v0.14.0 (alpha)",
+          "tag": "v0.14.0",
+          "sha": "3afe6ebcfb193eec1b4a18c792e30fb4e5242b86",
+          "default": true
+        },
+        {
           "version": "v0.13.0",
           "label": "v0.13.0 (alpha)",
           "tag": "v0.13.0",
           "sha": "4581abd027f36e9223792f75ea4ec0e5fc1e14ad",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.12.1",
@@ -163,7 +170,7 @@
       "description": "A policy runtime for authorization, identity, delegation, and data controls.",
       "content_root": "docs/content",
       "release_policy": "published",
-      "default": "v0.7.0",
+      "default": "v0.8.0",
       "development": {
         "ref": "main",
         "sha": "b8383d5a56664fb38db4ed0eebacd9529122b5bb"
@@ -181,11 +188,18 @@
       ],
       "releases": [
         {
+          "version": "v0.8.0",
+          "label": "v0.8.0",
+          "tag": "v0.8.0",
+          "sha": "361af132f52044968567732e5ef34319c67eca20",
+          "default": true
+        },
+        {
           "version": "v0.7.0",
           "label": "v0.7.0",
           "tag": "v0.7.0",
           "sha": "156d253ef7d93a163c92493b40ff38aa743ffd96",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.4.0",
