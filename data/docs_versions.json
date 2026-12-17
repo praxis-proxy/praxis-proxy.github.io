@@ -5,10 +5,10 @@
       "description": "A configurable HTTP and TCP proxy for routing traffic and applying built-in filters.",
       "content_root": "docs",
       "release_policy": "published",
-      "default": "v0.8.0",
+      "default": "v0.9.0-beta",
       "development": {
         "ref": "main",
-        "sha": "64ad60c44ea51cd4d01539ac645f3b772f789199"
+        "sha": "47c0e6245a7fe3f639826d0186e116c673cfd388"
       },
       "exclude": [
         "docs/proposals/**"
@@ -24,11 +24,18 @@
       ],
       "releases": [
         {
+          "version": "v0.9.0-beta",
+          "label": "v0.9.0-beta",
+          "tag": "v0.9.0-beta",
+          "sha": "5b08da27005d3e7094e0d12ec29b9cb3f6a5829a",
+          "default": true
+        },
+        {
           "version": "v0.8.0",
           "label": "v0.8.0",
           "tag": "v0.8.0",
           "sha": "c3d2ae3628cf3167780e58c5e8b38580d0241399",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.7.2",
@@ -64,10 +71,10 @@
       "name": "Praxis AI",
       "description": "An AI gateway built on the Praxis proxy runtime.",
       "content_root": "docs",
-      "default": "v0.14.0",
+      "default": "v0.15.1",
       "development": {
         "ref": "main",
-        "sha": "b71d3b3b5b0a7778f7fea022c55fec83afbbd147"
+        "sha": "063af28cdfd638be36e009dfa44be6c921da6a5b"
       },
       "status": "Praxis AI is alpha software; APIs and configuration may change before v1.0.0.",
       "extra_assets": [
@@ -86,11 +93,18 @@
       ],
       "releases": [
         {
+          "version": "v0.15.1",
+          "label": "v0.15.1 (alpha)",
+          "tag": "v0.15.1",
+          "sha": "eb00090970e264741f1216499ca11486df71b9d0",
+          "default": true
+        },
+        {
           "version": "v0.14.0",
           "label": "v0.14.0 (alpha)",
           "tag": "v0.14.0",
           "sha": "3afe6ebcfb193eec1b4a18c792e30fb4e5242b86",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.13.0",
@@ -173,7 +187,7 @@
       "default": "v0.8.0",
       "development": {
         "ref": "main",
-        "sha": "af73da03957bd9d58387d9a0e224413614445f74"
+        "sha": "45c9c14c73d359083db62ebac392abc7da3eae5d"
       },
       "status": "The public API is still evolving; breaking changes are documented in the changelog.",
       "exclude": [],
@@ -224,7 +238,7 @@
       "default": "v0.3.2",
       "development": {
         "ref": "main",
-        "sha": "c28326e91f574ac233ae5ecbeeeee508d3e450d0"
+        "sha": "b3f59e4b942915c43bd4b05ab6b7a0ac524586ff"
       },
       "status": "Grid is a technical preview; review its release-scoped deployment requirements and limitations.",
       "exclude": [],
