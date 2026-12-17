@@ -116,6 +116,7 @@
         },
         "docs/architecture/tcp-proxy.md": {
           "source_path": "docs/architecture/tcp-proxy.md",
+          "summary": "Follow a TCP connection from admission to shutdown and see how a listener or filter selects its upstream.",
           "reader_need": "Explanation",
           "topic": "Architecture",
           "order": 100,
