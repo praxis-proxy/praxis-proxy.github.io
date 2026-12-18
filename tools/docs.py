@@ -1429,6 +1429,21 @@ def moved_from(product: str) -> dict[str, str]:
     return {new: old for old, new in moves.get(product, {}).items()}
 
 
+def latest_aliases(product: str, config: dict, mapping: dict[str, str]) -> dict[str, str]:
+    """Keep old latest links when the default release moves a page."""
+    current = {site_url(product, "latest", output) for output in mapping.values()}
+    aliases = {}
+    for new, old in moved_from(product).items():
+        if new not in mapping or old in mapping:
+            continue
+        previous = map_product_doc(config, old)
+        if previous:
+            alias = site_url(product, "latest", previous)
+            if alias not in current:
+                aliases[new] = alias
+    return aliases
+
+
 def required_candidates(product: str, required: str) -> list[str]:
     """A required page may live at its old path or where it moved upstream."""
     moved = {old: new for new, old in moved_from(product).items()}.get(required)
@@ -2446,6 +2461,7 @@ def prepare(mode: str) -> None:
             )
             examples.update(tracked_example_configs(repo, sha, working=False))
             mapping.update(example_source_mapping(examples, example_dirs))
+            old_aliases = latest_aliases(product, config, mapping) if version == default_release else {}
             context = ExampleContext(product, version, release["label"], sha, config, repo,
                                      example_descriptions, known_paths, STATIC_OUT, False, "", "")
             copy_extra_assets(context)
@@ -2470,6 +2486,8 @@ def prepare(mode: str) -> None:
                 aliases = []
                 if version == default_release:
                     aliases.append(site_url(product, "latest", output_path))
+                    if source_rel in old_aliases:
+                        aliases.append(old_aliases[source_rel])
                 source_mount = re.escape(f".cache/docs/{product}/{version}/")
                 path_base = (
                     {"from": "^" + source_mount + re.escape(output_path) + "$", "to": source_rel}
