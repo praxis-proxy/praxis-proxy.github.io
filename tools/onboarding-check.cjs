@@ -8,11 +8,14 @@ const root = path.resolve(__dirname, '..');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:18131/').replace(/\/?$/, '/');
 const output = process.env.QA_OUTPUT || path.join(root, 'output/docs-audit');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/docs_versions.json'))).products;
+const moves = JSON.parse(fs.readFileSync(path.join(root, 'data/docs_moves.json')));
 const sources = JSON.parse(fs.readFileSync(path.join(root, '.cache/docs-data/docs_sources.json')));
 const url = route => new URL(route.replace(/^\//, ''), base).href;
 const pathname = route => new URL(url(route)).pathname;
 const sourceRoute = (product, version, source) => {
-  const entry = sources.find(x => x.product === product && x.version === version && x.source_path === source);
+  const find = candidate => sources.find(x => x.product === product && x.version === version && x.source_path === candidate);
+  const moved = moves[product]?.[source];
+  const entry = find(source) ?? (moved && find(moved));
   assert(entry, `Missing source ${product}/${version}/${source}`);
   return entry.url;
 };
@@ -31,14 +34,14 @@ const sourceRoute = (product, version, source) => {
         console.log(`Checking ${theme}/${width}`);
         await page.setViewportSize({ width, height: width === 320 ? 740 : width === 390 ? 844 : 1000 });
         await page.goto(url('ai/container-quickstart/'));
-        await page.locator('.docs-sidebar__identity').waitFor();
-        assert((await page.locator('.docs-sidebar__identity').innerText()).includes(catalog.ai.default));
+        const selected = page.locator('#td-sidebar-menu select[data-source-path] option:checked');
+        assert((await selected.textContent()).includes(catalog.ai.default));
         assert.equal(await page.locator('[data-praxis-search]').getAttribute('data-praxis-search-default-version'), catalog.ai.default);
         assert.equal(await page.locator('#td-section-nav a[aria-current="page"]').count(), 1);
         assert.equal(await page.locator('#td-section-nav a[aria-current="page"]').getAttribute('href'), pathname('ai/container-quickstart/'));
         assert.equal(await page.locator('.navbar-brand img:visible').count(), 1, `One logo at ${theme}/${width}`);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No page overflow at ${theme}/${width}`);
-        assert((await page.locator('.docs-contribution-meta').innerText()).includes(catalog.ai.default));
+        assert((await page.locator('.docs-source-revision').textContent()).includes(catalog.ai.default));
         const image = `ai-${theme}-${width}.png`;
         await page.screenshot({ path: path.join(output, image) });
         report.push({ theme, width, image, version: catalog.ai.default });
@@ -74,14 +77,16 @@ const sourceRoute = (product, version, source) => {
         const expectedStart = version === catalog[product].default ? (product === 'ai' ? '/ai/container-quickstart/' : '/guides/first-proxy/') : sourceRoute(product, version, 'docs/quickstart.md');
         assert(await page.locator(`main a[href="${pathname(expectedStart)}"]`).count(), `Primary start for ${product}/${version}`);
         const buildLinks = page.locator(`main a[href="${pathname(sourceRoute(product, version, 'docs/quickstart.md'))}"]`);
-        assert((await buildLinks.allTextContents()).some(text => text.trim() === 'Build from source'), 'Source-build link is explicit');
+        const buildLabel = product === 'ai' && version !== catalog.ai.default
+          ? 'Build and send your first request' : 'Build from source';
+        assert((await buildLinks.allTextContents()).some(text => text.trim() === buildLabel), `Source-build link for ${product}/${version}`);
         if (version !== catalog[product].default) {
           assert.equal(await page.locator('#td-section-nav a[href*="container-quickstart"], #td-section-nav a[href*="first-proxy"]').count(), 0);
         }
       }
     }
     await page.goto(url(''));
-    assert.equal(await page.locator('footer').getByRole('link', { name: 'Praxis AI quickstart' }).getAttribute('href'), pathname('ai/container-quickstart/'));
+    assert.equal(await page.locator('footer').getByRole('link', { name: 'AI gateway quickstart' }).getAttribute('href'), pathname('ai/container-quickstart/'));
     const examples = sources.filter(x => x.product === 'praxis' && x.version === catalog.praxis.default && x.source_path.startsWith('examples/configs/') && /\.ya?ml$/.test(x.source_path));
     await page.goto(url(`praxis/${catalog.praxis.default}/examples/configs/`));
     assert((await page.locator('main').innerText()).includes(`${examples.length} configurations in All configurations`));
