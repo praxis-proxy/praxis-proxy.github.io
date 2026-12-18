@@ -20,6 +20,15 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_no_eligible_release(self):
         self.assertIsNone(self.select('stable', [dict(tag_name='v0.10.0', prerelease=True)]))
 
+    def test_moved_latest_alias_keeps_existing_pages(self):
+        config = {'content_root': 'docs'}
+        mapping = {'docs/start.md': 'start.md'}
+        with patch.object(docs, 'moved_from', return_value={'docs/start.md': 'docs/quickstart.md'}):
+            self.assertEqual(docs.latest_aliases('praxis', config, mapping),
+                             {'docs/start.md': '/praxis/latest/quickstart/'})
+            mapping['docs/quickstart.md'] = 'quickstart.md'
+            self.assertEqual(docs.latest_aliases('praxis', config, mapping), {})
+
     def test_stale_default_fails(self):
         data = {'products': {'ai': {'default': 'v0.8.0', 'releases': [dict(default=True, tag='v0.8.0', version='v0.8.0')]}}}
         with patch.object(docs, 'catalog', return_value=data), patch.object(docs, 'latest_release_tag', return_value='v0.10.0'):
