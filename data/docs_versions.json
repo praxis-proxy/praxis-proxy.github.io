@@ -184,7 +184,7 @@
       "description": "A policy runtime for authorization, identity, delegation, and data controls.",
       "content_root": "docs/content",
       "release_policy": "published",
-      "default": "v0.8.0",
+      "default": "v0.9.0",
       "development": {
         "ref": "main",
         "sha": "45c9c14c73d359083db62ebac392abc7da3eae5d"
@@ -202,11 +202,18 @@
       ],
       "releases": [
         {
+          "version": "v0.9.0",
+          "label": "v0.9.0",
+          "tag": "v0.9.0",
+          "sha": "843e84bebbabceda982dbf2616d82a560589a27d",
+          "default": true
+        },
+        {
           "version": "v0.8.0",
           "label": "v0.8.0",
           "tag": "v0.8.0",
           "sha": "361af132f52044968567732e5ef34319c67eca20",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.7.0",
