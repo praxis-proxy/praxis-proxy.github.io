@@ -68,7 +68,7 @@ export IMAGE_TAG="grid-token-quota-$(date -u +%Y%m%d%H%M%S)"
 </tr>
 <tr>
   <th scope="row">Distributed token quota</th>
-  <td>Checks one rule-scoped Alice budget across two entry Gateways, followed by regional provider selection for admitted requests. This upstream fixture is separate from the Experimental Alice/Bob illustration above.</td>
+  <td>Checks one rule-scoped Alice budget across two entry Gateways, followed by regional provider selection for admitted requests. This upstream fixture is separate from the <a href="{{< relref "/gateway/multi-region" >}}#gn-scenarios-title">Alice and Bob token budget illustration</a> on the multi-region page.</td>
   <td>Admission rejects before <code>intelligent_route</code> or provider contact when the rule budget is exhausted. The qualification requires a custom Praxis AI build with its optional token-rate-limit feature.</td>
   <td><code>cargo xtask env run-grid-token-rate-limit-qualification --forge-config tests/e2e/topologies/grid-token-rate-limit/forge.yaml --image-tag "$IMAGE_TAG" --evidence-dir "$EVIDENCE_DIR"</code><small><strong>Custom images:</strong> <code>IMAGE_TAG</code> must match locally built Praxis AI (with <code>token-rate-limit-filter</code> enabled), Grid Operator, and Grid overlay-sync images. The standard Praxis AI image omits that optional filter; the guide has the build steps.</small><a href="https://github.com/praxis-proxy/grid/blob/v0.3.2/tests/e2e/topologies/grid-token-rate-limit/README.md">Setup and run</a></td>
 </tr>
