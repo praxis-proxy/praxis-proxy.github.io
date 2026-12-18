@@ -8,10 +8,15 @@
 {{- $motion := resources.Get "js/praxis-motion.js" -}}
 {{- if hugo.IsProduction }}{{ $motion = $motion | minify | fingerprint }}{{ end -}}
 <script defer src="{{ $motion.RelPermalink }}"></script>
-{{- if .IsHome -}}
+{{- if or .IsHome (.HasShortcode "grid-network") -}}
 {{- $pillars := resources.Get "js/mx-pillars.js" -}}
 {{- if hugo.IsProduction }}{{ $pillars = $pillars | minify | fingerprint }}{{ end -}}
 <script defer src="{{ $pillars.RelPermalink }}"></script>
+{{- end -}}
+{{- if .HasShortcode "grid-network" -}}
+{{- $gridNetwork := resources.Get "js/grid-network.js" -}}
+{{- if hugo.IsProduction }}{{ $gridNetwork = $gridNetwork | minify | fingerprint }}{{ end -}}
+<script defer src="{{ $gridNetwork.RelPermalink }}"></script>
 {{- end -}}
 {{- if and (eq .Section "enhancements") .IsSection -}}
 {{- $props := resources.Get "js/mx-proposals.js" -}}
