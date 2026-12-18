@@ -46,4 +46,4 @@ Praxis is pre-v1. Its [security policy]({{< product-release product="praxis" pat
 
 Praxis v0.8.0 depends on the Praxis Policy Engine crate v0.6.0. The documentation catalog selects Praxis AI {{< product-release product="ai" />}} and Policy {{< product-release product="policy" />}} independently. These project releases are not a tested compatibility matrix; use the dependency versions in the relevant manifests and test the exact builds you combine.
 
-Praxis is licensed under [Apache-2.0]({{< product-release product="praxis" path="LICENSE" />}}). Building from source uses the repository-pinned Rust 1.96.0 toolchain; the manifest MSRV is Rust 1.92+. See the [installation guide]({{< relref "../guides/install.md" >}}) if you need to build it.
+Praxis is licensed under [Apache-2.0]({{< product-release product="praxis" path="LICENSE" />}}). See [build from source]({{< relref "../guides/install.md#build-from-source-for-development-or-gated-features" >}}) for the release's Rust toolchain and build requirements.
