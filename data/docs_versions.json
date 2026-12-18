@@ -5,7 +5,7 @@
       "description": "A configurable HTTP and TCP proxy for routing traffic and applying built-in filters.",
       "content_root": "docs",
       "release_policy": "published",
-      "default": "v0.8.0",
+      "default": "v0.9.0-beta",
       "development": {
         "ref": "main",
         "sha": "64ad60c44ea51cd4d01539ac645f3b772f789199"
@@ -24,11 +24,18 @@
       ],
       "releases": [
         {
+          "version": "v0.9.0-beta",
+          "label": "v0.9.0-beta",
+          "tag": "v0.9.0-beta",
+          "sha": "5b08da27005d3e7094e0d12ec29b9cb3f6a5829a",
+          "default": true
+        },
+        {
           "version": "v0.8.0",
           "label": "v0.8.0",
           "tag": "v0.8.0",
           "sha": "c3d2ae3628cf3167780e58c5e8b38580d0241399",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.7.2",
@@ -64,7 +71,7 @@
       "name": "Praxis AI",
       "description": "An AI gateway built on the Praxis proxy runtime.",
       "content_root": "docs",
-      "default": "v0.14.0",
+      "default": "v0.15.1",
       "development": {
         "ref": "main",
         "sha": "b71d3b3b5b0a7778f7fea022c55fec83afbbd147"
@@ -86,11 +93,18 @@
       ],
       "releases": [
         {
+          "version": "v0.15.1",
+          "label": "v0.15.1 (alpha)",
+          "tag": "v0.15.1",
+          "sha": "eb00090970e264741f1216499ca11486df71b9d0",
+          "default": true
+        },
+        {
           "version": "v0.14.0",
           "label": "v0.14.0 (alpha)",
           "tag": "v0.14.0",
           "sha": "3afe6ebcfb193eec1b4a18c792e30fb4e5242b86",
-          "default": true
+          "default": false
         },
         {
           "version": "v0.13.0",
