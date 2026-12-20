@@ -74,9 +74,12 @@ They support the overall quality and alignment of the code.
 
 #### Responsibilities
 
-**Code Review**. Reviewers provide initial review of pull requests,
-and hand-off to maintainers for final approvals. Reviewers are
-auto-assigned to pull requests.
+**Code Review**. Reviewers provide the initial review of pull requests
+and hand them off to maintainers for final approval.
+
+In the website repository, Prow does not automatically assign reviewers
+or maintainers. To request a review, comment `/cc @username` on the pull
+request using the GitHub username of an approver listed in [OWNERS](OWNERS).
 
 #### Criteria
 
@@ -100,7 +103,6 @@ and date (or declining them with clearly documented reasoning).
 **Pull request review**. Maintainers are responsible for providing deep
 technical review and the final approval for GitHub Pull Requests. They
 hold the ultimate responsibility for code that makes it into the project.
-Maintainers are auto-assigned to pull requests.
 
 **Milestones**. Maintainers are responsible for setting milestones, with
 estimated release dates. Project boards should consist of multiple

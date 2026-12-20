@@ -3,10 +3,10 @@
 # https://github.com/cncf/prow-github-actions/blob/main/docs/configuration.md
 #
 # The merge gate is strict: a pull request needs both /lgtm and /approve from
-# the root OWNERS file (reviewers can /lgtm, approvers can issue both) and no
-# do-not-merge/*, needs-rebase or hold label. Soften later by setting
-# approve.lgtm_acts_as_approve to true. Prow does not merge yet: a maintainer
-# merges once the gate is satisfied (see tide below and issue #25).
+# approvers in the root OWNERS file and no do-not-merge/*, needs-rebase or
+# hold label. Soften later by setting approve.lgtm_acts_as_approve to true.
+# Prow does not merge yet. A maintainer merges once the gate is satisfied
+# (see tide below and issue #25).
 #
 # Upstream behavior, accepted: anyone can lift a hold (/unhold), and a hand
 # applied lgtm label from someone with triage access or above is bound to the
@@ -77,12 +77,10 @@ tide:
   missing_labels: [do-not-merge/*, needs-rebase, hold]
   merge_method: merge
 
-# request one reviewer per pull request from the OWNERS file, by coverage of
-# the changed files; drafts and Dependabot are skipped
+# Prow defaults to requesting two reviews and rejects a count of zero.
+# With only approvers in OWNERS, this leaves no automatic candidates.
 blunderbuss:
-  request_count: 1
-  ignore_drafts: true
-  ignore_authors: ['dependabot[bot]']
+  exclude_approvers: true
 
 # /lgtm records the reviewed commit as a prow/lgtm commit status and merges
 # only while the head still carries it (why the workflow grants statuses:
