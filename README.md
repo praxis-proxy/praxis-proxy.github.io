@@ -4,14 +4,22 @@
 
 One Hugo site publishes shared ecosystem pages and versioned docs from the Praxis, Praxis AI, Policy, and Grid repositories. Product source repositories remain authoritative; prepared Markdown and assets live only in ignored `.cache/` output.
 
-For documentation and website contributions, read [AGENTS.md](AGENTS.md) for source ownership, editorial and UI conventions, validation, and optional skill guidance.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to pick up an issue and set up a fork.
+Read [AGENTS.md](AGENTS.md) for source ownership, editorial and UI conventions,
+validation, and optional skill guidance.
 
 ## Requirements
 
 - Docker Engine with Docker Compose v2
 - GNU Make
 
-The container uses the official Hugo Extended 0.167.0 image and supplies the remaining build tools. Dependabot checks Docker, Go modules, npm workspaces, and GitHub Actions weekly. Docsy 0.17.0 and Dart Sass 1.102.0 are pinned by the website manifests, and the container image pins the lychee link checker. Initialization points Hugo's `sass` command at the locked platform executable. The lightweight version freshness check uses host Python 3 and the GitHub API. See the [Docsy setup guide](https://www.docsy.dev/docs/get-started/docsy-as-module/installation-prerequisites/) and [0.17.0 release notes](https://www.docsy.dev/blog/2026/0.17.0/).
+The container supplies the remaining build tools. The [Dockerfile](Dockerfile)
+pins Hugo Extended and the lychee link checker. [go.mod](go.mod) pins Docsy
+and [package.json](package.json) pins the embedded Sass compiler. Initialization
+points Hugo's `sass` command at the locked platform executable. Dependabot
+checks Docker, Go modules, npm workspaces, and GitHub Actions weekly.
+The version freshness check (`make check-doc-versions`) uses host Python 3
+and the GitHub API.
 
 ## Build and preview
 
@@ -25,9 +33,12 @@ make check
 
 `make init`, `make serve`, `make build`, `make check`, and the documentation revision commands run in Docker. The checkout is mounted into the container, so `make serve` includes local source edits and prints each source revision and dirty state. `make build` requires each checkout to be clean and at the pointer recorded by this repository. Neither command runs a product build or generator.
 
-Open **http://localhost:1313/** after `make serve` starts. Stop the preview with Ctrl+C.
-
-Preview output lives in `.cache/serve-public`; production builds use `public`. Restart an existing preview after updating the Makefile so it picks up the separate output directory. For an isolated build and link check while previewing, use `make check HUGO_DESTINATION=.cache/review-public`.
+Open **http://localhost:1313/** after `make serve` starts. Stop the preview
+with Ctrl+C before running `make build` or `make check`. The preview writes
+to `.cache/serve-public` and production builds write to `public`, but both
+prepare documentation in the same `.cache/` directories.
+To check a build in a different output directory, run
+`make check HUGO_DESTINATION=.cache/review-public`.
 
 The configured base URL defaults to `https://praxis.fast/`. Override Hugo's standard `baseURL` setting without editing links or templates:
 
@@ -37,7 +48,14 @@ HUGO_BASEURL=https://docs.example.com/ make build
 
 ## Pull request previews and production
 
-Pull requests deploy a **Netlify preview** from GitHub Actions ([`.github/workflows/netlify-preview.yml`](.github/workflows/netlify-preview.yml)): `make build` with `HUGO_BASEURL` set to `https://deploy-preview-<n>--<site>.netlify.app/`, then `netlify deploy --alias=deploy-preview-<n>`. The workflow comments the preview URL on the PR.
+For pull requests from forks, preview your changes locally with `make serve`.
+For PRs from branches in this repository, the [Netlify preview workflow] runs
+`make build` with `HUGO_BASEURL` set to
+`https://deploy-preview-<n>--<site>.netlify.app/`, then
+`netlify deploy --alias=deploy-preview-<n>`. The workflow comments the
+preview URL on the PR.
+
+[Netlify preview workflow]: .github/workflows/netlify-preview.yml
 
 Required repository configuration:
 
