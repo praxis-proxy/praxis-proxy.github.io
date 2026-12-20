@@ -7,7 +7,7 @@ name: Prow
 # Prow chat-ops from cncf/prow-github-actions, run as a direct action step
 # with job-scoped permissions: no pull_request_target and no actions: write,
 # so the workflow needs no broad write ceiling. Label families and the merge
-# gate are configured in .github/prow.yaml; reviewers and approvers are listed
+# gate are configured in .github/prow.yaml; approvers are listed
 # in the root OWNERS file. Nothing here checks out or runs pull request code;
 # the action only calls the GitHub API, and commands are authorized against
 # the OWNERS file before anything is applied.
@@ -21,7 +21,7 @@ name: Prow
 #
 # Pull requests from forks (including this repository's fork-based
 # contributors) get a read-only token on pull_request events, so their
-# needs-* labels, reviewer requests, and approval are handled by the sweep job
+# needs-* labels and approval are handled by the sweep job
 # within its five-minute interval. Comment commands (/lgtm, /approve) run as
 # soon as the comment is posted for every pull request. GitHub sends no
 # check_suite event for checks run by Actions, so expect up to five minutes
@@ -75,7 +75,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # commands, needs-* labels, OWNERS labels and reviewers, approval, merging
+  # commands, needs-* labels, OWNERS labels, approval, merging
   prow:
     if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch' && github.event_name != 'push'
     runs-on: ubuntu-latest
@@ -84,7 +84,7 @@ jobs:
       contents: read
       # labeling issues and pull requests
       issues: write
-      # comments, reviews, requesting reviewers
+      # comments, reviews, and manual /cc requests
       pull-requests: write
       # binding lgtm to the reviewed commit (prow/lgtm commit status)
       statuses: write
@@ -137,7 +137,7 @@ jobs:
       contents: read
       # labeling issues and pull requests
       issues: write
-      # comments, reviews, requesting reviewers
+      # comments and reviews
       pull-requests: write
       # binding lgtm to the reviewed commit (prow/lgtm commit status)
       statuses: write
