@@ -9,27 +9,41 @@ https://github.com/praxis-proxy/conventions/blob/main/docs/conventions.md
 
 ## Getting Started
 
-1. Fork the repository and clone your fork
-2. Install pre-commit hooks: `make setup-hooks`
-3. Build and test: `make build && make test`
-4. Run every gate locally before pushing: `make all`
+For changes to imported product documentation, submit the edit in the
+[owning repository] first. For website changes, install the
+[website requirements], fork this repository and clone your fork.
 
-See the [website requirements] for setup details.
+1. Run `make init` to initialize the source submodules and site dependencies.
+2. Run `make serve` and preview your changes at <http://localhost:1313/>.
+   Stop the preview with Ctrl+C before building or checking the site.
+3. Run `make check` to build the site and check the documentation adapter,
+   presentation, internal links and fragments.
 
+[owning repository]: README.md#source-revisions-and-releases
 [website requirements]: README.md#requirements
 
 ## Picking Up an Issue
 
-Only issues a maintainer has triaged (given a milestone
-and added to a project board) are open for contributors
-to take, and only at `Medium` or `Low` priority. Urgent
-and high-priority work is assigned by maintainers. If you
-self-assign something outside these rules, a bot unassigns
-it and points you back here. See [Picking Up Work] for the
-full policy.
+Start with an [unassigned website issue]. Check the discussion and linked
+pull requests for work in progress, then verify the issue's triage and
+priority.
 
-[Picking Up Work]:
+- Under the [shared triage criteria], a maintainer must give the issue a
+  milestone and add it to a project board.
+- In this repository, you can take issues with a Priority of `Medium` or
+  `Low`. Maintainers assign `Urgent` and `High` work.
+
+The website's [triage workflow] updates labels when milestones change.
+`triage/accepted` alone doesn't tell you whether an issue is available.
+[Prow] handles `/assign` and `/unassign` comments separately. If you can't
+confirm eligibility or assign yourself, ask a maintainer on the issue.
+
+[unassigned website issue]:
+https://github.com/praxis-proxy/praxis-proxy.github.io/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee
+[shared triage criteria]:
 https://github.com/praxis-proxy/conventions/blob/main/docs/development.md#picking-up-work
+[triage workflow]: .github/workflows/issue-triage.yaml
+[Prow]: .github/workflows/prow.yml
 
 ## Larger Changes
 
