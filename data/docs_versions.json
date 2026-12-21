@@ -8,7 +8,7 @@
       "default": "v0.9.0-beta",
       "development": {
         "ref": "main",
-        "sha": "47c0e6245a7fe3f639826d0186e116c673cfd388"
+        "sha": "8917579f922d71a5983f2279e77163f30ae844af"
       },
       "exclude": [
         "docs/proposals/**"
@@ -74,7 +74,7 @@
       "default": "v0.15.1",
       "development": {
         "ref": "main",
-        "sha": "063af28cdfd638be36e009dfa44be6c921da6a5b"
+        "sha": "79cb0e4927b6019de7fa9ad7cae13742092505aa"
       },
       "status": "Praxis AI is alpha software; APIs and configuration may change before v1.0.0.",
       "extra_assets": [
@@ -187,7 +187,7 @@
       "default": "v0.9.0",
       "development": {
         "ref": "main",
-        "sha": "45c9c14c73d359083db62ebac392abc7da3eae5d"
+        "sha": "08fc5d3858060bd050ce99babcf3283fd0cfec13"
       },
       "status": "The public API is still evolving; breaking changes are documented in the changelog.",
       "exclude": [],
@@ -245,7 +245,7 @@
       "default": "v0.3.2",
       "development": {
         "ref": "main",
-        "sha": "b3f59e4b942915c43bd4b05ab6b7a0ac524586ff"
+        "sha": "cbfccad20d52e73ffdaba0fc58fb704a4cf3d0f1"
       },
       "status": "Grid is a technical preview; review its release-scoped deployment requirements and limitations.",
       "exclude": [],
