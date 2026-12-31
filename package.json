@@ -2,7 +2,7 @@
   "name": "praxis-website",
   "private": true,
   "devDependencies": {
-    "sass-embedded": "2.1.0"
+    "sass-embedded": "2.3.0"
   },
   "workspaces": [
     "packages/hugoautogen"
